@@ -2,12 +2,14 @@
 
 import gzip
 import json
+from pathlib import Path
 
 import pytest
 
 from openpali.daily.storage import digest, encode
-from scripts_dev.profile_evidence import changes, inventory, scan
-from test_daily_collection import EXAMPLES
+from openpali.benchmarks.profile_evidence import changes, inventory, scan
+
+EXAMPLES = Path(__file__).parent / "fixtures/daily"
 
 
 def test_signed_group_changes_and_read_parity(tmp_path):
