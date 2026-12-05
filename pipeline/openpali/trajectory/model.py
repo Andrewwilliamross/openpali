@@ -37,12 +37,12 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
 from .timeline import FIRE, OUT, STAGES
+from .stages import PASSED
 
 TOP = len(STAGES) - 1          # occupancy
 HORIZON = 520                  # weeks simulated forward
 DCAP = 130                     # weeks-in-stage beyond which the weekly chance is held flat
 FAILED = {"Corrections Issued", "Not Ready for Inspection", "No Access for Inspection"}
-PASSED = {"Approved", "Conditional Approval", "Partial Approval"}
 KINDS = ["grading", "retaining_wall", "shoring", "pool", "sprinkler", "demolition", "second_building", "site_structure"]
 CATEGORICAL = ["bluff", "roe", "structure", "geohazard_zone", "construction", "review_track", "office", "eligibility", "zone", "use"]
 
@@ -64,28 +64,36 @@ WORKS = ("sewer_permit", "sewer_charge", "sidewalk_driveway", "utility_excavatio
 class Homes:
     """City lots with weekly stage paths and the pieces needed to build features as of any week."""
 
-    def __init__(self) -> None:
-        data = json.loads(gzip.decompress((OUT / "homes.json.gz").read_bytes()))
+    def __init__(self, data) -> None:
         self.through = date.fromisoformat(data["data_through"])
-        self.last_week = week(self.through) - 1      # the final week is incomplete, so it is left out
-        self.homes = [h for h in data["homes"] if h["jurisdiction"] == "Los Angeles" and h["lat"]]
+        self.last_week = ((self.through - FIRE).days + 6) // 7
+        self.origin = self.through - timedelta(weeks=self.last_week)
+        self.homes = data["homes"]
         n = len(self.homes)
         self.entry = np.full((n, TOP + 1), 10_000, dtype=np.int32)
         self.entry[:, 0] = 0
         for i, home in enumerate(self.homes):
             for k, stage in enumerate(STAGES[1:], 1):
-                reached = week(as_date(home["reached"][stage]))
+                reached = self.week(as_date(home["reached"][stage]))
                 if reached is not None:
                     self.entry[i, k] = reached
         weeks = np.arange(self.last_week + 1)
         self.state = (self.entry[:, :, None] <= weeks[None, None, :]).sum(axis=1).astype(np.int8) - 1
         current_entry = np.take_along_axis(self.entry, self.state.astype(np.int64), axis=1)
         self.in_state = (weeks[None, :] - current_entry).astype(np.int16)
-        xy = np.array([[h["lon"] * 92_000, h["lat"] * 111_000] for h in self.homes])
-        self.neighbours = cKDTree(xy).query_ball_point(xy, 250.0)
+        located = [i for i,h in enumerate(self.homes) if h["lat"] is not None and h["lon"] is not None]
+        self.neighbours = [[i] for i in range(n)]
+        if located:
+            xy = np.array([[self.homes[i]["lon"] * 92000, self.homes[i]["lat"] * 111000] for i in located])
+            for i,near in zip(located,cKDTree(xy).query_ball_point(xy,250.0)):
+                self.neighbours[i] = [located[j] for j in near]
         self.vocab: dict[str, dict] = {name: {} for name in CATEGORICAL}
         self.prepared = [self._prepare(h) for h in self.homes]
         self.names: list[str] = []
+
+    def week(self, day):
+        # A fact enters at the first weekly endpoint on or after its date.
+        return None if day is None else max(0, ((day - self.origin).days + 6) // 7)
 
     def _code(self, name: str, value) -> float:
         if value in (None, "", "None"):
@@ -117,13 +125,13 @@ class Homes:
         events = home["events"]
         return {
             "static": static, "project": project,
-            "cleared": week(as_date(home["cleared"])),
-            "sold": [week(as_date(d)) for d in home["sold_after_fire"]], "checked": home["assessor_checked"],
-            "corrections": week(as_date(permit.get("corrections"))),
-            "works": [(kind, week(as_date(day))) for day, kind in home.get("public_works", [])],
-            "street_use": [week(as_date(r[0])) for r in home.get("street_use", [])],
-            "companions": [(c["kind"], week(as_date(c["submitted"])), week(as_date(c["issued"]))) for c in home["companions"]],
-            "event_week": np.array([week(as_date(e[0])) for e in events], dtype=np.int32),
+            "cleared": self.week(as_date(home["cleared"])),
+            "sold": [self.week(as_date(d)) for d in home["sold_after_fire"]], "checked": home["assessor_checked"],
+            "corrections": self.week(as_date(permit.get("corrections"))),
+            "works": [(kind, self.week(as_date(day))) for day, kind in home.get("public_works", [])],
+            "street_use": [self.week(as_date(r[0])) for r in home.get("street_use", [])],
+            "companions": [(c["kind"], self.week(as_date(c["submitted"])), self.week(as_date(c["issued"]))) for c in home["companions"]],
+            "event_week": np.array([self.week(as_date(e[0])) for e in events], dtype=np.int32),
             "event_failed": np.array([e[3] in FAILED for e in events], dtype=bool),
             "event_passed": np.array([e[3] in PASSED for e in events], dtype=bool),
             "event_cancelled": np.array([e[3] == "Insp Cancelled" for e in events], dtype=bool),
@@ -164,7 +172,7 @@ class Homes:
                 row[f"weeks_since_{kind}"] = at - min(seen_works) if seen_works else np.nan
             street = [w for w in p["street_use"] if w <= at]
             row["weeks_since_street_use"] = at - max(street) if street else np.nan
-            row.update(p["project"] if state >= 1 else {k: np.nan for k in p["project"]})
+            row.update(p["project"] if state >= 3 else {k: np.nan for k in p["project"]})
             for k in range(1, TOP - 1):
                 reached, following = self.entry[i, k], self.entry[i, k + 1]
                 row[f"weeks_{STAGES[k]}_took"] = following - reached if following <= at else np.nan
@@ -305,7 +313,7 @@ def score(label: str, chance: np.ndarray, happened: np.ndarray) -> dict:
 
 def backtest(homes: Homes, weeks_back: int) -> dict:
     at = homes.last_week - weeks_back
-    report = {"as_of": str(FIRE + timedelta(weeks=at)), "follow_up_weeks": weeks_back, "models": {}}
+    report = {"as_of": str(homes.origin + timedelta(weeks=at)), "follow_up_weeks": weeks_back, "models": {}}
     for label, plain in (("full", False), ("stage_and_wait_only", True)):
         model, jumps, _, rows = fit(homes, at, plain)
         reach = predict(homes, model, jumps, at, plain)
@@ -343,7 +351,7 @@ def forecast(homes: Homes) -> dict:
     at = homes.last_week
     model, jumps, names, rows = fit(homes, at)
     reach = predict(homes, model, jumps, at)
-    today = FIRE + timedelta(weeks=at)
+    today = homes.through
     out = []
     for i, home in enumerate(homes.homes):
         state = int(homes.state[i, at])
@@ -354,13 +362,13 @@ def forecast(homes: Homes) -> dict:
                                  "chance_within_26_weeks": round(float(reach[i, k, 26]), 3),
                                  "chance_within_52_weeks": round(float(reach[i, k, 52]), 3),
                                  "chance_within_104_weeks": round(float(reach[i, k, 104]), 3)}
-        out.append({"ain": home["ain"], "address": home["address"], "stage": STAGES[state],
+        out.append({"ain": home["ain"], "stage": STAGES[state],
                     "weeks_in_stage": int(homes.in_state[i, at]), "remaining": stages})
     return {"as_of": str(today), "training_rows": rows, "features": names, "homes": out}
 
 
 def main() -> None:
-    homes = Homes()
+    homes = Homes(json.loads(gzip.decompress((OUT / "homes.json.gz").read_bytes())))
     if sys.argv[1:] == ["forecast"]:
         result = forecast(homes)
         (OUT / "forecast.json.gz").write_bytes(gzip.compress(json.dumps(result, sort_keys=True).encode(), mtime=0))
