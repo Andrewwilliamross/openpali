@@ -23,6 +23,10 @@ spec:
             - name: daily
               image: openpali-pipeline:local
               command: ["python", "-m", "openpali.daily"]
+              envFrom:
+                - secretRef:
+                    name: openpali-prefect
+                    optional: true
               env:
                 - {name: OPENPALI_DAILY_STATE, value: /state}
                 - {name: OMP_NUM_THREADS, value: "3"}

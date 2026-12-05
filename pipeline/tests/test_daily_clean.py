@@ -36,3 +36,17 @@ def test_real_dates_and_censored_ladder():
     reached = stage_ladder({"applied": [submitted], "issued": [issued]})
     assert reached["applied"] == submitted and reached["plans_approved"] == issued
     assert reached["foundation"] is None
+
+
+def test_multiple_primary_permits_and_shared_highway_address():
+    from openpali.trajectory.permits import primary_permit
+
+    examples = json.loads((EXAMPLES / "ambiguous-lots.json").read_bytes())
+    assert (
+        primary_permit(reversed(examples["competing_permits"]))["number"]
+        == "25010-10000-04304"
+    )
+    lots = Lots(examples["shared_address"])
+    first = examples["shared_address"][0]
+    assert lots.match(None, first["SITUSADDRESS"]) is None
+    assert lots.match(first["AIN"], first["SITUSADDRESS"]) == first["AIN"]

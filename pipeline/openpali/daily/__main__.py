@@ -19,7 +19,7 @@ from prefect import flow, task
 from .collect import Client, CollectionFailure, collect, sources
 from .publish import publish, read_forecast
 from .storage import digest, encode, now, write
-from .vintage import archived, prepare
+from .vintage import prepare, replay_inputs
 from openpali.trajectory.model import HALF_LIFE, Homes, forecast
 from openpali.trajectory.timeline import build
 
@@ -113,15 +113,7 @@ def daily(day: date, state: Path, archive: Path, replay: bool = False):
             run = state / "raw" / str(day)
             legacy = False
             if replay:
-                if run.exists():
-                    inputs = {
-                        sid: run / sid
-                        for sid in indexed
-                        if (run / sid / "manifest.json").is_file()
-                    }
-                else:
-                    inputs = archived(archive, day)
-                    legacy = True
+                inputs, legacy = replay_inputs(state, archive, day, indexed)
             else:
                 if day != datetime.now(timezone.utc).date():
                     raise ValueError("live collection date must be today UTC")

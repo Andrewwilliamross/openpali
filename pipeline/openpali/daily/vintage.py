@@ -29,6 +29,40 @@ def archived(archive, day):
     return selected
 
 
+def replay_inputs(state, archive, day, indexed):
+    run = state / "raw" / str(day)
+    release = state / "public/replay" / str(day)
+    if (release / "manifest.json").is_file():
+        from .publish import verify
+
+        verify(release)
+        pins = json.loads((release / "scorecard.json").read_bytes())["inputs"]
+        selected = {}
+        for sid, pin in pins.items():
+            candidates = [
+                run / sid / "manifest.json",
+                *sorted((archive / sid).glob("*/manifest.json")),
+            ]
+            for path in candidates:
+                if not path.is_file():
+                    continue
+                meta = json.loads(path.read_bytes())
+                if (
+                    meta["rows_sha256"] == pin["sha256"]
+                    and meta["finished_at"] == pin["observed_at"]
+                ):
+                    selected[sid] = path.parent
+                    break
+            else:
+                raise ValueError(f"{sid}: pinned raw snapshot unavailable for {day}")
+        return selected, True
+    if run.exists():
+        return {
+            sid: run / sid for sid in indexed if (run / sid / "manifest.json").is_file()
+        }, False
+    return archived(archive, day), True
+
+
 def prepare(inputs, day, state, *, legacy=False):
     pins, validated = {}, {}
     for sid, raw in sorted(inputs.items()):
@@ -36,7 +70,9 @@ def prepare(inputs, day, state, *, legacy=False):
         finished = datetime.fromisoformat(meta["finished_at"]).astimezone(timezone.utc)
         if finished.date() > day or (not legacy and finished.date() != day):
             raise ValueError(f"{sid} outside snapshot day {day}")
-        validated[sid] = ingest(sid, raw, state / "validated", legacy=legacy)
+        validated[sid] = ingest(
+            sid, raw, state / "validated", legacy=legacy and "schema_sha256" not in meta
+        )
         pins[sid] = {
             "observed_at": finished.isoformat(),
             "sha256": meta["rows_sha256"],
