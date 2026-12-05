@@ -25,56 +25,15 @@ from pathlib import Path
 
 SNAPSHOTS = Path("data/raw/snapshots")
 OUT = Path("data/out/trajectory")
-FIRE = date(2025, 1, 7)
-PRIMARY_USES = {"Dwelling - Single Family", "Duplex", "Condo-Single Family"}
-PASSED = {"Approved", "Conditional Approval", "Partial Approval"}
-
-STAGES = ["lot", "applied", "plans_approved", "issued", "foundation", "framing",
-          "rough_in", "close_in", "finals", "occupancy"]
-
-# Inspection types whose first passed result marks a construction stage. Chosen
-# from the observed order of first approvals on Palisades rebuilds, not from the
-# type's name: under-slab plumbing, sewer and grounding inspections carry
-# "rough" or "final" sounding names but happen at foundation time, so they are
-# left out as stage markers and used only as activity.
-STAGE_MARKERS = {
-    "foundation": {"Footing/Foundation/Slab", "Excavation/Setback/Form/Re-Bar", "Piling/Pier/Caisson"},
-    "framing": {"Floor/Roof Diaphrgm/Shear Wall", "Wood Frame", "Deputy Wood Construction",
-                "Structural Steel Frame", "Light Gage Steel Frame"},
-    "rough_in": {"ELECTRICAL-Rough", "HVAC-Rough", "BUILDING-Rough-Frame", "Rough-Elec/Plmb/HVAC",
-                 "Green Building Rough", "Verify Sprinkler Sign Off"},
-    "close_in": {"Insulation", "Drywall Nailing", "Interior/Exterior Lathing", "Shower Pan"},
-    "finals": {"ELECTRICAL-Final", "Service/Power Release", "PLUMBING-Final", "HVAC-Final",
-               "Green Building Final", "Smoke Detectors", "Final"},
-}
-MARKER_STAGE = {name: stage for stage, names in STAGE_MARKERS.items() for name in names}
+from .dates import FIRE, from_iso, from_ms, from_usace, from_usace_or_slash
+from .matching import address_key, parcel_key, street_key
+from .permits import is_primary, companion_kind
+from .stages import MARKER_STAGE, PASSED, STAGES, stage_ladder
 
 
 def load(source_id: str) -> tuple[list[dict], str]:
     run = sorted((SNAPSHOTS / source_id).glob("*/rows.json.gz"))[-1]
     return json.loads(gzip.decompress(run.read_bytes())), run.parent.name
-
-
-def from_ms(value) -> date | None:
-    try:
-        day = datetime.fromtimestamp(int(value) / 1000, timezone.utc).date()
-    except (TypeError, ValueError, OverflowError, OSError):
-        return None
-    return day if day >= FIRE else None
-
-
-def from_iso(value) -> date | None:
-    try:
-        return date.fromisoformat(str(value)[:10])
-    except ValueError:
-        return None
-
-
-def from_usace(value) -> date | None:
-    try:
-        return datetime.strptime(str(value)[:9], "%d-%b-%y").date()
-    except ValueError:
-        return None
 
 
 def number(value) -> float | None:
@@ -88,25 +47,8 @@ def number(value) -> float | None:
 GEOHAZARD_LIST = Path("data/research/source-map/primary-docs/pgraz.txt")
 
 
-def street_key(address) -> str:
-    """'224 N Aderno Way' and '224 ADERNO WAY' are the same lot."""
-    return re.sub(r"\s+", " ", re.sub(r"^(\d+)\s+[NSEW]\s+", r"\1 ", str(address or "").upper().strip()))
-
-
-SUFFIXES = {"AVENUE": "AVE", "STREET": "ST", "DRIVE": "DR", "ROAD": "RD", "PLACE": "PL", "BOULEVARD": "BLVD",
-            "LANE": "LN", "COURT": "CT", "TERRACE": "TER", "HIGHWAY": "HWY", "TRAIL": "TRL", "CIRCLE": "CIR"}
 SEWER_KINDS = {"S": "sewer_permit", "SFC": "sewer_charge", "A": "sidewalk_driveway", "U": "utility_excavation",
                "E": "excavation"}
-
-
-def address_key(address) -> str:
-    """Looser than ``street_key``: also folds 'AVENUE' into 'AVE'. For sources that carry only a typed address."""
-    words = re.sub(r"[^A-Z0-9 ]", " ", str(address or "").upper()).split()
-    if len(words) < 2 or not words[0].isdigit():
-        return ""
-    if words[1] in ("N", "S", "E", "W") and len(words) > 2:
-        words.pop(1)
-    return " ".join(SUFFIXES.get(w, w) for w in words)
 
 
 def street_records() -> tuple[dict, dict]:
@@ -165,30 +107,6 @@ def malibu_projects(parcels: list[dict]) -> dict[str, dict]:
     return matched
 
 
-def is_primary(row: dict) -> bool:
-    return (row.get("PERMIT_TYPE") == "Bldg-New" and row.get("PALISADES_WF_REBUILD") == "Rebuild"
-            and row.get("ZONE_USE_DESC") in PRIMARY_USES)
-
-
-def companion_kind(row: dict) -> str:
-    kind, sub = row.get("PERMIT_TYPE") or "", (row.get("WORK_DESC") or "").lower()
-    if kind == "Grading":
-        return "grading"
-    if kind == "Swimming-Pool/Spa":
-        return "pool"
-    if kind == "Fire Sprinkler":
-        return "sprinkler"
-    if kind.endswith("Demolition"):
-        return "demolition"
-    if kind.startswith("Nonbldg"):
-        return "retaining_wall" if "retain" in sub else "shoring" if "shor" in sub else "site_structure"
-    if kind == "Bldg-New":
-        return "second_building"
-    if kind in ("Plumbing", "Electrical", "HVAC", "Elevator"):
-        return "trade"
-    return "other"
-
-
 def build() -> dict:
     parcels, parcels_run = load("lacounty_debris_parcels")
     permits, permits_run = load("ladbs_wf_permits_tbl")
@@ -215,7 +133,7 @@ def build() -> dict:
 
     by_lot: dict[str, list[dict]] = defaultdict(list)
     for row in permits:
-        by_lot[str(row.get("APN") or "").replace("-", "")].append(row)
+        by_lot[parcel_key(row.get("APN"))].append(row)
     events_by_permit: dict[str, list[tuple]] = defaultdict(list)
     for event in inspections:
         day = from_iso(event.get("inspection_date"))
@@ -253,12 +171,7 @@ def build() -> dict:
                 events.append((day, role, kind, result))
                 if permit is primary and result in PASSED and kind in MARKER_STAGE:
                     evidence[MARKER_STAGE[kind]].append(day)
-        reached, latest = {}, None
-        for stage in reversed(STAGES[1:]):
-            days = evidence.get(stage, [])
-            if days:
-                latest = min(days) if latest is None else min(latest, min(days))
-            reached[stage] = latest
+        reached = stage_ladder(evidence)
         transfers = [from_usace_or_slash(t.get("RecordingDate")) for t in (assessor.get(ain) or {}).get("ownership") or []
                      if t.get("IsReassessed")]
         od = open_data.get(primary["PERMIT"], {}) if primary else {}
@@ -300,13 +213,6 @@ def build() -> dict:
     return {"data_through": data_through, "homes": homes,
             "inputs": {"parcels": parcels_run, "permits": permits_run, "inspections": inspections_run,
                        "assessor_parcels": len(assessor)}}
-
-
-def from_usace_or_slash(value) -> date | None:
-    try:
-        return datetime.strptime(str(value), "%m/%d/%Y").date()
-    except ValueError:
-        return None
 
 
 def main() -> None:
