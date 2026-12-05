@@ -14,3 +14,8 @@ A plan should state:
 
 Plans should reference supporting research and decompose into tickets only after
 the major decisions are explicit.
+
+## Architecture decisions
+
+- [Recovery data and ML platform](recovery-platform.md) — measured workload, design choices and investment gates.
+- [Recovery platform contracts](recovery-platform-contracts.md) — source admission, correction handling, model evaluation and cutover.

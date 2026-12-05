@@ -1,0 +1,102 @@
+{
+  "hardware": "Apple M4 Pro (arm64), local filesystem",
+  "daily_profile": {
+    "day": "2026-12-05",
+    "completed_sources": 21,
+    "rows": 198582,
+    "gzip_json_bytes": 15768795,
+    "json_bytes": 201731495,
+    "permit_receipts": [
+      "77886c02f5ecb466e3713086e4c8a2c370e0f54221dfbd2ab4b86f99ff20c44d",
+      "0e2c719b928003f9dcf805749594fe1fd1876e942be499f26b8ad6d7c4b78af0"
+    ],
+    "permit_changes": {
+      "changed_group": 35,
+      "previous": 8002,
+      "current": 8073,
+      "appeared": 74,
+      "absent": 3,
+      "changed_any_field": 7999,
+      "changed_projected_fields": 147,
+      "identical": 0
+    },
+    "matched_and_dated_cohorts": {
+      "matched": 7351,
+      "civic_applications": 1509,
+      "trajectory_applications": 1336,
+      "destroyed_lots": 5793,
+      "civic_lots": 1380,
+      "trajectory_lots": 1324,
+      "only_civic_lots": 56,
+      "only_trajectory_lots": 0
+    },
+    "policy_group_scan": {
+      "groups": 142,
+      "rows": 8073,
+      "warm_passes": 5,
+      "gzip_json_bytes": 728415,
+      "parquet_bytes": 503026,
+      "arrow": "24.0.0",
+      "conversion_from_parsed_rows_ms": 285.658,
+      "json_median_ms": 26.56,
+      "parquet_median_ms": 1.592
+    }
+  },
+  "legacy_validation": {
+    "start": "2026-11-18",
+    "end": "2026-12-05",
+    "workers": 2,
+    "selected_receipts": 622,
+    "selected_rows": 5164110,
+    "distinct_source_payload_hashes": 290,
+    "valid_receipts": 622,
+    "valid_rows": 5164110,
+    "failures": {},
+    "validation_seconds": 18.263,
+    "valid_rows_per_second": 282758
+  },
+  "retrospective_forecast": {
+    "channel": "replay",
+    "model": "weekly-stage-transition-v1",
+    "scorecard_sha256": "520e526309aa387ac49942a00c05c6dbe886edde770716fa9850199daaadf1f2",
+    "origin": "2026-11-21",
+    "observed_through": "2026-12-05",
+    "horizon_weeks": 2,
+    "jurisdiction": "all",
+    "outcome": "recorded stage attainment",
+    "stages": [
+      {
+        "stage": "applied",
+        "eligible": 4114,
+        "recorded": 16,
+        "expected": 19.905502,
+        "brier": 0.003898351519117161,
+        "zero_event_brier": 0.003889158969372873
+      },
+      {
+        "stage": "foundation",
+        "eligible": 5005,
+        "recorded": 17,
+        "expected": 24.201359,
+        "brier": 0.0031274221625368632,
+        "zero_event_brier": 0.0033966033966033966
+      },
+      {
+        "stage": "issued",
+        "eligible": 4601,
+        "recorded": 20,
+        "expected": 30.998713,
+        "brier": 0.0038478944987683115,
+        "zero_event_brier": 0.0043468811128015645
+      },
+      {
+        "stage": "occupancy",
+        "eligible": 5717,
+        "recorded": 5,
+        "expected": 8.756369,
+        "brier": 0.0008852603421464055,
+        "zero_event_brier": 0.0008745845723281442
+      }
+    ]
+  }
+}
