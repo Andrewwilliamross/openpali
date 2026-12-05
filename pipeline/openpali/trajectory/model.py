@@ -33,6 +33,8 @@ from datetime import date, timedelta
 
 import numpy as np
 from scipy.spatial import cKDTree
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
@@ -227,11 +229,14 @@ def fit(homes: Homes, cutoff: int, plain: bool = False):
     rng = np.random.default_rng(7)
     x, y, weight, when = training_rows(homes, cutoff, rng, plain)
     names = ([] if plain else homes.names) + ["current_state", "weeks_in_state"]
+    present = np.flatnonzero(np.isfinite(x).any(axis=0)).tolist()
+    names = [names[i] for i in present]
     categorical = [i for i, name in enumerate(names) if name in CATEGORICAL]
     model = HistGradientBoostingClassifier(max_iter=150, learning_rate=0.05, max_leaf_nodes=12, min_samples_leaf=300,
                                            l2_regularization=2.0, categorical_features=categorical or None,
                                            early_stopping=False, random_state=7)
-    model.fit(x, y, sample_weight=weight)
+    model = Pipeline([("columns", ColumnTransformer([("present", "passthrough", present)])), ("hazard",model)])
+    model.fit(x, y, hazard__sample_weight=weight)
     jumps = np.full((TOP, TOP + 1), 0.05)
     before, after = homes.state[:, :cutoff], homes.state[:, 1:cutoff + 1]
     for a, b in zip(before[after > before], after[after > before]):
@@ -272,6 +277,7 @@ def predict(homes: Homes, model, jumps, at: int, plain: bool = False) -> np.ndar
             hazard[start:start + 400] = model.predict_proba(x)[:, 1].reshape(len(chunk), TOP, DCAP + 1)
     if os.environ.get("TRAJECTORY_PACE", "1") == "1":
         hazard *= pace[None, :, None]
+        np.clip(hazard, 0.0, 1.0, out=hazard)
     for c, cap in enumerate(caps):
         cap = min(cap, DCAP - 1)
         hazard[:, c, cap + 1:] = hazard[:, c, max(0, cap - 12): cap + 1].mean(axis=1)[:, None]
@@ -358,11 +364,13 @@ def forecast(homes: Homes) -> dict:
         stages = {}
         for k in range(state + 1, TOP + 1):
             low, mid, high = (int(quantile(reach[i, k], q)) for q in (0.1, 0.5, 0.9))
-            stages[STAGES[k]] = {"p10_weeks": low, "median_weeks": mid, "p90_weeks": high,
-                                 "chance_within_26_weeks": round(float(reach[i, k, 26]), 3),
-                                 "chance_within_52_weeks": round(float(reach[i, k, 52]), 3),
-                                 "chance_within_104_weeks": round(float(reach[i, k, 104]), 3)}
-        out.append({"ain": home["ain"], "stage": STAGES[state],
+            stages[STAGES[k]] = {
+                "p10_weeks": low if low <= HORIZON else None,
+                "median_weeks": mid if mid <= HORIZON else None,
+                "p90_weeks": high if high <= HORIZON else None,
+                **{f"chance_within_{w}_weeks": round(float(reach[i,k,w]),6) for w in (1,2,4,13,26,52,104)},
+            }
+        out.append({"ain": home["ain"], "jurisdiction": home["jurisdiction"], "stage": STAGES[state],
                     "weeks_in_stage": int(homes.in_state[i, at]), "remaining": stages})
     return {"as_of": str(today), "training_rows": rows, "features": names, "homes": out}
 
