@@ -50,6 +50,8 @@ def validate(sid, layer, rows, *, legacy=False):
     spec = SCHEMAS[sid]
     fields = spec["fields"]
     advertised = {f["name"]: f for f in layer["fields"]}
+    if len(advertised) != len(layer["fields"]):
+        raise SchemaError(f"{sid} advertises duplicate field names")
     if advertised.keys() != fields.keys():
         raise SchemaError(
             f"{sid} v{spec['version']} upstream fields changed: {sorted(advertised.keys() ^ fields.keys())}"
@@ -58,6 +60,9 @@ def validate(sid, layer, rows, *, legacy=False):
     for k, (kind, mandatory) in fields.items():
         if mandatory:
             required.add(k)
+        if spec["mode"] == "arcgis_rest" and kind != "esriFieldTypeGeometry":
+            if (not advertised[k].get("nullable", True)) != mandatory:
+                raise SchemaError(f"{sid}.{k} upstream nullability changed")
         if spec["mode"] in {"socrata", "arcgis_rest"} and not (
             legacy and spec["mode"] == "socrata"
         ):

@@ -19,6 +19,8 @@ INDEX = Path("Docs/DataIndex/sources.yaml")
 
 
 class Client:
+    retries_transport = True
+
     def __init__(self, http, interval=0.5):
         self.http = http
         self.interval = interval
@@ -75,6 +77,10 @@ def require_inventory(expected, received):
         raise ValueError("incomplete or duplicate row identities")
 
 
+def inventory_record(ids):
+    return {"count": len(ids), "sha256": digest(encode(sorted(ids)))}
+
+
 def socrata(client, source, keys):
     config, url = source["snapshot"], source["url"]
     meta_url = url.replace("/resource/", "/api/views/")
@@ -92,6 +98,12 @@ def socrata(client, source, keys):
             filters.append(f"{config['key_field']} in ({quoted})")
     rows, inventory = [], []
     for condition in filters:
+        count = int(
+            client.get(
+                url, params={"$where": condition, "$select": "count(*) as n"}
+            ).json()[0]["n"]
+        )
+        before = len(inventory)
         for select in (":id as openpali_row_id", "*, :id as openpali_row_id"):
             offset = 0
             while True:
@@ -112,14 +124,17 @@ def socrata(client, source, keys):
                 if len(page) < 10000:
                     break
                 offset += len(page)
+        if len(inventory) - before != count:
+            raise ValueError("truncated Socrata identity inventory")
     require_inventory(inventory, [r.pop("openpali_row_id") for r in rows])
     end = client.get(meta_url).json()
     if any(view[k] != end[k] for k in ("rowsUpdatedAt", "columns")):
         raise ValueError("Socrata view changed during collection")
     return {
+        "inventory": inventory_record(inventory),
         "fields": [
             {"name": c["fieldName"], "type": c["dataTypeName"]} for c in view["columns"]
-        ]
+        ],
     }, rows
 
 
@@ -147,7 +162,8 @@ def fetch(client, source, run):
         if not ids or not all(ids):
             raise ValueError("invalid Malibu project inventory")
         return {
-            "fields": [{"name": k} for k in sorted(set.union(*(set(r) for r in rows)))]
+            "inventory": inventory_record(ids),
+            "fields": [{"name": k} for k in sorted(set.union(*(set(r) for r in rows)))],
         }, rows
     if config.get("kind") == "permit_detail":
         rows = []
@@ -162,7 +178,8 @@ def fetch(client, source, run):
             ):
                 supplied = Path(inbox) / run.name / (permit + ".json")
                 if supplied.is_file():
-                    envelope = json.loads(supplied.read_bytes())
+                    original = supplied.read_bytes()
+                    envelope = json.loads(original)
                     captured = datetime.fromisoformat(envelope["captured_at"])
                     if (
                         captured.tzinfo is None
@@ -170,12 +187,21 @@ def fetch(client, source, run):
                         != run.name
                     ):
                         raise ValueError("permit export outside snapshot day")
-                    write(checkpoint, encode(extract(envelope["dom"], permit)))
+                    extracted = extract(envelope["dom"], permit)
+                    raw_export = run / ".rendered" / (permit + ".json.gz")
+                    if not raw_export.exists():
+                        write(raw_export, gzip.compress(original, mtime=0))
+                    elif gzip.decompress(raw_export.read_bytes()) != original:
+                        raise ValueError("rendered export changed within run")
+                    write(checkpoint, encode(extracted))
             if not checkpoint.exists():
                 raise FileNotFoundError("missing date-qualified rendered permit export")
             rows.append(json.loads(checkpoint.read_bytes()))
         require_inventory(keys, [r["permit"] for r in rows])
-        return {"fields": [{"name": k} for k in sorted(rows[0])]}, rows
+        return {
+            "fields": [{"name": k} for k in sorted(rows[0])],
+            "inventory": inventory_record(keys),
+        }, rows
     raise ValueError(f"no collector for {source['id']}")
 
 
@@ -203,6 +229,7 @@ def collect(run, client, indexed=None):
                     "status": "complete",
                     "rows": len(rows),
                     "rows_sha256": digest(body),
+                    "inventory": layer["inventory"],
                     "schema_sha256": digest(encode(layer)),
                     "ingested_at": started,
                     "finished_at": now(),

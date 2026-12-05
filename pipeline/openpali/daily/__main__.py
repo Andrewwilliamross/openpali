@@ -5,7 +5,7 @@ import fcntl
 import gzip
 import json
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
@@ -182,7 +182,7 @@ def daily(day: date, state: Path, archive: Path, replay: bool = False):
             progress(record["status"])
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=date.fromisoformat, metavar="YYYY-MM-DD")
     parser.add_argument(
@@ -192,7 +192,29 @@ def main():
     )
     parser.add_argument("--archive", type=Path, default=Path("data/raw/snapshots"))
     parser.add_argument("--status", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--backtest", nargs="*", type=date.fromisoformat, metavar="YYYY-MM-DD"
+    )
+    args = parser.parse_args(argv)
+    if args.backtest is not None:
+        if args.replay or args.status:
+            parser.error("--backtest cannot be combined with --replay or --status")
+        days = args.backtest
+        if not days:
+            receipts = sorted(
+                (args.archive / "lacounty_debris_parcels").glob("*/manifest.json")
+            )
+            if not receipts:
+                parser.error("--backtest needs archive dates or a snapshot archive")
+            last = date.fromisoformat(
+                json.loads(receipts[-1].read_bytes())["finished_at"][:10]
+            )
+            days = [last - timedelta(weeks=2), last - timedelta(weeks=1), last]
+        for day in sorted(set(days)):
+            print(
+                json.dumps(daily(day, args.state, args.archive, True), sort_keys=True)
+            )
+        return 0
     if args.status:
         from .status import health
 

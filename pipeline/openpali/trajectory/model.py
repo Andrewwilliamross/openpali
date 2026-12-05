@@ -1,4 +1,4 @@
-"""Stage-by-stage rebuild forecast for every destroyed City of Los Angeles lot.
+"""Weekly stage-transition forecast for destroyed residential lots in the fire area.
 
 Method, in plain terms:
 
@@ -25,8 +25,6 @@ Run from the repo root (PYTHONPATH=pipeline):
 
 from __future__ import annotations
 
-import gzip
-import json
 import os
 import sys
 from datetime import date, timedelta
@@ -36,10 +34,8 @@ from scipy.spatial import cKDTree
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.metrics import roc_auc_score
 
 from .dates import FIRE
-from .timeline import OUT
 from .stages import PASSED, STAGES
 
 TOP = len(STAGES) - 1          # occupancy
@@ -48,10 +44,6 @@ DCAP = 130                     # weeks-in-stage beyond which the weekly chance i
 FAILED = {"Corrections Issued", "Not Ready for Inspection", "No Access for Inspection"}
 KINDS = ["grading", "retaining_wall", "shoring", "pool", "sprinkler", "demolition", "second_building", "site_structure"]
 CATEGORICAL = ["bluff", "roe", "structure", "geohazard_zone", "construction", "review_track", "office", "eligibility", "zone", "use"]
-
-
-def week(day: date | None) -> int | None:
-    return None if day is None else max(0, (day - FIRE).days // 7)
 
 
 def as_date(value) -> date | None:
@@ -307,53 +299,6 @@ def quantile(curve: np.ndarray, q: float) -> np.ndarray:
     return np.where(hit.any(axis=-1), hit.argmax(axis=-1), HORIZON + 1)
 
 
-def score(label: str, chance: np.ndarray, happened: np.ndarray) -> dict:
-    base = happened.mean()
-    brier, reference = np.mean((chance - happened) ** 2), base * (1 - base)
-    order = np.argsort(chance)
-    thirds = [(round(float(chance[part].mean()), 3), round(float(happened[part].mean()), 3)) for part in np.array_split(order, 5)]
-    return {"question": label, "homes": int(len(happened)), "happened": int(happened.sum()),
-            "ranking_auc": round(float(roc_auc_score(happened, chance)), 3) if 0 < happened.sum() < len(happened) else None,
-            "skill_vs_base_rate": round(float(1 - brier / reference), 3) if reference else None,
-            "predicted_vs_actual_by_fifth": thirds}
-
-
-def backtest(homes: Homes, weeks_back: int) -> dict:
-    at = homes.last_week - weeks_back
-    report = {"as_of": str(homes.origin + timedelta(weeks=at)), "follow_up_weeks": weeks_back, "models": {}}
-    for label, plain in (("full", False), ("stage_and_wait_only", True)):
-        model, jumps, _, rows = fit(homes, at, plain)
-        reach = predict(homes, model, jumps, at, plain)
-        now, later = homes.state[:, at], homes.state[:, homes.last_week]
-        results = []
-        for name, group, target in (
-            ("not applied -> applies", now == 0, 1),
-            ("in plan check -> permit issued", (now == 1) | (now == 2), 3),
-            ("permit issued -> foundation passed", now == 3, 4),
-            ("building -> next stage", (now >= 4) & (now < TOP), None),
-            ("building -> occupancy", (now >= 4) & (now < TOP), TOP),
-            ("any filed home -> occupancy", (now >= 1) & (now < TOP), TOP),
-        ):
-            index = np.flatnonzero(group)
-            goal = now[index] + 1 if target is None else np.full(len(index), target)
-            chance = reach[index, goal, weeks_back]
-            results.append(score(name, chance, (later[index] >= goal).astype(float)))
-            if target != TOP:
-                curve = reach[index, goal, :]
-                actual = np.take_along_axis(homes.entry[index], goal[:, None].astype(np.int64), axis=1)[:, 0] - at
-                low, mid, high = (quantile(curve, q) for q in (0.1, 0.5, 0.9))
-                judged_high, judged_low = high <= weeks_back, low <= weeks_back
-                results[-1].update({
-                    "median_width_weeks_10_to_90": float(np.median((high - low)[high <= HORIZON])) if (high <= HORIZON).any() else None,
-                    "share_done_by_90pct_date": round(float((actual[judged_high] <= high[judged_high]).mean()), 3) if judged_high.any() else None,
-                    "share_done_by_10pct_date": round(float((actual[judged_low] <= low[judged_low]).mean()), 3) if judged_low.any() else None,
-                    "homes_judged_90_10": [int(judged_high.sum()), int(judged_low.sum())],
-                    "median_abs_error_weeks_when_seen": float(np.median(np.abs(actual - mid)[actual <= weeks_back])) if (actual <= weeks_back).any() else None,
-                })
-        report["models"][label] = {"training_rows": rows, "results": results}
-    return report
-
-
 def forecast(homes: Homes) -> dict:
     at = homes.last_week
     model, jumps, names, rows = fit(homes, at)
@@ -376,22 +321,13 @@ def forecast(homes: Homes) -> dict:
     return {"as_of": str(today), "training_rows": rows, "features": names, "homes": out}
 
 
-def main() -> None:
-    homes = Homes(json.loads(gzip.decompress((OUT / "homes.json.gz").read_bytes())))
-    if sys.argv[1:] == ["forecast"]:
-        result = forecast(homes)
-        (OUT / "forecast.json.gz").write_bytes(gzip.compress(json.dumps(result, sort_keys=True).encode(), mtime=0))
-        print("forecast for", len(result["homes"]), "lots as of", result["as_of"])
-    else:
-        reports = [backtest(homes, weeks_back) for weeks_back in (26, 13)]
-        (OUT / "backtest.json").write_text(json.dumps(reports, indent=1))
-        for report in reports:
-            print("\n== as of", report["as_of"], "scored over the following", report["follow_up_weeks"], "weeks")
-            for label, body in report["models"].items():
-                print(" ", label, "| training rows", body["training_rows"])
-                for r in body["results"]:
-                    print("    ", json.dumps(r))
-
-
 if __name__ == "__main__":
-    main()
+    # Both prototype entry points now go through the same vintage and publication gates.
+    from openpali.daily.__main__ import main
+
+    args = sys.argv[1:]
+    if args[:1] == ["backtest"] or not args:
+        args = ["--backtest", *args[1:]]
+    elif args[:1] == ["forecast"]:
+        args = args[1:]
+    raise SystemExit(main(args))

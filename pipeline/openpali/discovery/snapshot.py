@@ -36,7 +36,8 @@ def utc_now() -> datetime:
 def call(client: httpx.Client, url: str, params: dict, *, post: bool = False) -> dict:
     """One ArcGIS request with brief retries; an error payload is a failure."""
     last: Exception | None = None
-    for attempt in range(3):
+    attempts = 1 if getattr(client, "retries_transport", False) else 3
+    for attempt in range(attempts):
         try:
             response = client.post(url, data=params) if post else client.get(url, params=params)
             response.raise_for_status()
@@ -45,6 +46,10 @@ def call(client: httpx.Client, url: str, params: dict, *, post: bool = False) ->
                 raise ValueError(f"ArcGIS error: {str(data)[:300]}")
             return data
         except (httpx.HTTPError, ValueError) as error:
+            if isinstance(error, httpx.HTTPStatusError) and error.response.status_code in {401,403,404}:
+                raise
+            if attempt + 1 == attempts:
+                raise
             last = error
             time.sleep(5 * (attempt + 1))
     raise RuntimeError(f"{url}: {last}")
@@ -71,6 +76,7 @@ def fetch_arcgis(client: httpx.Client, url: str, where: str) -> tuple[dict, list
         if page.get("exceededTransferLimit") or {r[oid] for r in got} != set(batch) or len(got) != len(batch):
             raise ValueError("source omitted, duplicated, or truncated a requested batch")
         rows.extend(got)
+    layer["inventory"] = {"count":len(ids),"sha256":hashlib.sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest()}
     return layer, rows
 
 

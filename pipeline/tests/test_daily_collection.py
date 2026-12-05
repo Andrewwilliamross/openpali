@@ -70,3 +70,30 @@ def test_rendered_export_requires_matching_capture_day(tmp_path, monkeypatch):
     layer, rows = fetch(None, src, run)
     validate(src["id"], layer, rows)
     assert rows == [extract(doc, permit)]
+
+
+def test_socrata_independently_freezes_ids_and_checks_count():
+    from openpali.daily.collect import socrata
+
+    rows = json.loads((EXAMPLES / "inspections.json").read_bytes())
+    src = next(s for s in sources() if s["id"] == "ladbs_inspections_history")
+    payloads = list(rows)
+
+    def respond(req):
+        if "/api/views/" in req.url.path:
+            return httpx.Response(200, json={"rowsUpdatedAt": 0, "columns": []})
+        select = req.url.params["$select"]
+        if select.startswith("count("):
+            return httpx.Response(200, json=[{"n": str(len(rows))}])
+        if select.startswith(":id"):
+            return httpx.Response(
+                200, json=[{"openpali_row_id": r["openpali_row_id"]} for r in rows]
+            )
+        return httpx.Response(200, json=payloads)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        meta, fetched = socrata(Client(http, 0), src, ["25010-10000-03188"])
+        assert len(fetched) == meta["inventory"]["count"] == 2
+        payloads[1] = payloads[0]
+        with pytest.raises(ValueError, match="identities"):
+            socrata(Client(http, 0), src, ["25010-10000-03188"])

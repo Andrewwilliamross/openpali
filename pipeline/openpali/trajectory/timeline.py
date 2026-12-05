@@ -10,7 +10,6 @@ from .permits import primary_permit
 from .stages import MARKER_STAGE, PASSED, stage_ladder
 from openpali.daily.storage import encode, write
 
-OUT = Path("data/out/trajectory")
 DETAIL_STAGES = {
     "Submitted": "applied",
     "Plan Check Approved": "plans_approved",

@@ -163,6 +163,9 @@ def clean(inputs, cutoff, *, malibu_observed):
                 p["history"] = [
                     [status, d] for status, d in r["history"] if day(d, from_iso)
                 ]
+                p["clearances"] = [
+                    item for item in r["clearances"] if day(item[2], from_iso)
+                ]
                 p["events"].extend(
                     [d, kind, status]
                     for kind, d, status in r["inspections"]
