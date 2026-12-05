@@ -1,35 +1,13 @@
-from datetime import date, datetime, timezone
+from datetime import date
+
+from palisades.dates import from_epoch_ms, from_iso as from_iso, from_oracle as from_usace
 
 FIRE = date(2025, 1, 7)
 
 
-def from_ms(value) -> date | None:
-    try:
-        day = datetime.fromtimestamp(int(value) / 1000, timezone.utc).date()
-    except (TypeError, ValueError, OverflowError, OSError):
-        return None
-    return day if day >= FIRE else None
-
-
-def from_iso(value) -> date | None:
-    try:
-        return date.fromisoformat(str(value)[:10])
-    except ValueError:
-        return None
-
-
-def from_usace(value) -> date | None:
-    try:
-        return datetime.strptime(str(value)[:9], "%d-%b-%y").date()
-    except ValueError:
-        return None
-
-
-def from_usace_or_slash(value) -> date | None:
-    try:
-        return datetime.strptime(str(value), "%m/%d/%Y").date()
-    except ValueError:
-        return None
+def from_ms(value):
+    day = from_epoch_ms(value)
+    return day if day and day >= FIRE else None
 
 
 def observed(value, parser, cutoff):

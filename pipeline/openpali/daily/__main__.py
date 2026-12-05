@@ -110,12 +110,21 @@ def daily(day: date, state: Path, archive: Path, replay: bool = False):
         try:
             progress("collection")
             indexed = {s["id"] for s in sources()}
+            run = state / "raw" / str(day)
+            legacy = False
             if replay:
-                inputs = archived(archive, day)
+                if run.exists():
+                    inputs = {
+                        sid: run / sid
+                        for sid in indexed
+                        if (run / sid / "manifest.json").is_file()
+                    }
+                else:
+                    inputs = archived(archive, day)
+                    legacy = True
             else:
                 if day != datetime.now(timezone.utc).date():
                     raise ValueError("live collection date must be today UTC")
-                run = state / "raw" / str(day)
                 results = collection_task(run)
                 inputs = {
                     sid: run / sid
@@ -140,7 +149,7 @@ def daily(day: date, state: Path, archive: Path, replay: bool = False):
                 if set(missing) != {"ladbs_permit_detail_page"}:
                     raise RuntimeError("required sources failed: " + ", ".join(missing))
             progress("ingestion_and_cleaning")
-            cleaned = cleaning_task(inputs, day, state, replay)
+            cleaned = cleaning_task(inputs, day, state, legacy)
             progress("timelines")
             timeline = timelines_task(cleaned, state)
             progress("prediction")

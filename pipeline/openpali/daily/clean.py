@@ -16,7 +16,7 @@ def positive(value):
     return number if number > 0 else None
 
 
-def clean(inputs, cutoff):
+def clean(inputs, cutoff, *, malibu_observed):
     counts, rates = {}, {}
 
     def read(sid):
@@ -241,7 +241,7 @@ def clean(inputs, cutoff):
                     r["type"], "applied"
                 )
                 coastal[index]["regional_evidence"].append(
-                    [stage, cutoff.isoformat(), "observed_by"]
+                    [stage, malibu_observed, "observed_by"]
                 )
     rate("malibu_projects_within_40m", matched, len(projects))
     for h in homes.values():
