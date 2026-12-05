@@ -1,8 +1,12 @@
 PRIMARY_USES = {"Dwelling - Single Family", "Duplex", "Condo-Single Family"}
 
+
 def is_primary(row: dict) -> bool:
-    return (row.get("PERMIT_TYPE") == "Bldg-New" and row.get("PALISADES_WF_REBUILD") == "Rebuild"
-            and row.get("ZONE_USE_DESC") in PRIMARY_USES)
+    return (
+        row.get("PERMIT_TYPE") == "Bldg-New"
+        and row.get("PALISADES_WF_REBUILD") == "Rebuild"
+        and row.get("ZONE_USE_DESC") in PRIMARY_USES
+    )
 
 
 def companion_kind(row: dict) -> str:
@@ -16,7 +20,13 @@ def companion_kind(row: dict) -> str:
     if kind.endswith("Demolition"):
         return "demolition"
     if kind.startswith("Nonbldg"):
-        return "retaining_wall" if "retain" in sub else "shoring" if "shor" in sub else "site_structure"
+        return (
+            "retaining_wall"
+            if "retain" in sub
+            else "shoring"
+            if "shor" in sub
+            else "site_structure"
+        )
     if kind == "Bldg-New":
         return "second_building"
     if kind in ("Plumbing", "Electrical", "HVAC", "Elevator"):

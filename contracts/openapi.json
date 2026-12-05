@@ -1909,7 +1909,8 @@
       "schema": {
        "enum": [
         "live",
-        "replay"
+        "replay",
+        "partial"
        ],
        "title": "Channel",
        "type": "string"
@@ -1953,7 +1954,8 @@
       "schema": {
        "enum": [
         "live",
-        "replay"
+        "replay",
+        "partial"
        ],
        "title": "Channel",
        "type": "string"

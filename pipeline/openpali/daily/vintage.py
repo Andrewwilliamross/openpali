@@ -1,8 +1,8 @@
 """Select and pin only snapshots finished by the forecast date."""
+
 import gzip
 import json
-from datetime import date, datetime, timezone
-from pathlib import Path
+from datetime import datetime, timezone
 
 from .clean import clean
 from .ingest import SCHEMAS, ingest
@@ -13,13 +13,13 @@ def archived(archive, day):
     selected = {}
     for sid in SCHEMAS:
         candidates = []
-        for path in (archive/sid).glob(day.strftime("%Y%m%d")+"*/manifest.json"):
+        for path in (archive / sid).glob(day.strftime("%Y%m%d") + "*/manifest.json"):
             m = json.loads(path.read_bytes())
             if m.get("status") != "complete" or not m.get("finished_at"):
                 continue
             finished = datetime.fromisoformat(m["finished_at"]).astimezone(timezone.utc)
             if finished.date() == day:
-                candidates.append((finished,path.parent))
+                candidates.append((finished, path.parent))
         if candidates:
             selected[sid] = max(candidates)[1]
     if not selected:
@@ -29,19 +29,23 @@ def archived(archive, day):
 
 def prepare(inputs, day, state, *, legacy=False):
     pins, validated = {}, {}
-    for sid,raw in sorted(inputs.items()):
-        meta = json.loads((raw/"manifest.json").read_bytes())
+    for sid, raw in sorted(inputs.items()):
+        meta = json.loads((raw / "manifest.json").read_bytes())
         finished = datetime.fromisoformat(meta["finished_at"]).astimezone(timezone.utc)
         if finished.date() != day:
             raise ValueError(f"{sid} outside snapshot day {day}")
-        validated[sid] = ingest(sid,raw,state/"validated",legacy=legacy)
-        pins[sid] = {"observed_at":finished.isoformat(),"sha256":meta["rows_sha256"],
-                     "rows":meta["rows"],"schema_version":SCHEMAS[sid]["version"]}
-    cleaned = clean(validated,day)
+        validated[sid] = ingest(sid, raw, state / "validated", legacy=legacy)
+        pins[sid] = {
+            "observed_at": finished.isoformat(),
+            "sha256": meta["rows_sha256"],
+            "rows": meta["rows"],
+            "schema_version": SCHEMAS[sid]["version"],
+        }
+    cleaned = clean(validated, day)
     cleaned["inputs"] = pins
-    cleaned["counts"].update({sid:pin["rows"] for sid,pin in pins.items()})
+    cleaned["counts"].update({sid: pin["rows"] for sid, pin in pins.items()})
     body = encode(cleaned)
-    path = state/"cleaned"/str(day)/(digest(body)+".json.gz")
+    path = state / "cleaned" / str(day) / (digest(body) + ".json.gz")
     if not path.exists():
-        write(path,gzip.compress(body,compresslevel=3,mtime=0))
+        write(path, gzip.compress(body, compresslevel=3, mtime=0))
     return path

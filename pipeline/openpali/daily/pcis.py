@@ -1,4 +1,5 @@
 """Read the public report by section heading and column position, dropping people at extraction."""
+
 import re
 from datetime import datetime
 from html.parser import HTMLParser
@@ -13,6 +14,7 @@ SECTIONS = {
 
 class ReportHTML(HTMLParser):
     """Recover the same cells as a browser DOM export. Heading text selects the table."""
+
     def __init__(self):
         super().__init__()
         self.doc = {"detail": [], "sections": []}
@@ -27,7 +29,11 @@ class ReportHTML(HTMLParser):
 
     def handle_data(self, data):
         heading = data.strip().rstrip(":")
-        if heading in SECTIONS or heading in {"Contact Information", "Inspector Information", "Pending Inspections"}:
+        if heading in SECTIONS or heading in {
+            "Contact Information",
+            "Inspector Information",
+            "Pending Inspections",
+        }:
             self.rows = []
             self.doc["sections"].append({"heading": heading, "rows": self.rows})
         if self.cell is not None:
@@ -45,7 +51,9 @@ class ReportHTML(HTMLParser):
 def extract(doc, permit):
     if not re.fullmatch(r"\d{5}-\d{5}-\d{5}", permit):
         raise ValueError("invalid permit identity")
-    fields = {r[0].strip().rstrip(":"): r[1].strip() for r in doc["detail"] if len(r) == 2}
+    fields = {
+        r[0].strip().rstrip(":"): r[1].strip() for r in doc["detail"] if len(r) == 2
+    }
     if fields.get("Application / Permit") != permit:
         raise ValueError("permit detail identity mismatch")
     out = {"permit": permit}
@@ -58,12 +66,18 @@ def extract(doc, permit):
             raise ValueError("duplicate permit detail section")
         out[key] = []
         for cells in section["rows"]:
-            if len(cells) == 1 and ("no record" in cells[0].lower() or cells[0].strip() == heading):
+            if len(cells) == 1 and (
+                "no record" in cells[0].lower() or cells[0].strip() == heading
+            ):
                 continue
             if len(cells) != width:
                 raise ValueError(f"changed columns in {heading}")
             values = list(cells[:-1])
-            values[date_col] = datetime.strptime(values[date_col].strip(), "%m/%d/%Y").date().isoformat()
+            values[date_col] = (
+                datetime.strptime(values[date_col].strip(), "%m/%d/%Y")
+                .date()
+                .isoformat()
+            )
             out[key].append(values)
     if set(out) != {"permit", "history", "clearances", "inspections"}:
         raise ValueError("missing permit detail section")

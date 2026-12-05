@@ -16,7 +16,7 @@ def test_changed_project_shape_and_real_value_of_wrong_type():
     layer = {"fields": [{"name": k} for k in rows[0]]}
     validate(sid, layer, rows)
     with pytest.raises(SchemaError, match="upstream fields"):
-        validate(sid, {"fields":layer["fields"][1:]},rows)
+        validate(sid, {"fields": layer["fields"][1:]}, rows)
     rows[0]["daysToDecision"] = rows[0]["projectNumber"]
     with pytest.raises(SchemaError, match="daysToDecision"):
-        validate(sid,layer,rows)
+        validate(sid, layer, rows)

@@ -2,6 +2,7 @@ from datetime import date, datetime, timezone
 
 FIRE = date(2025, 1, 7)
 
+
 def from_ms(value) -> date | None:
     try:
         day = datetime.fromtimestamp(int(value) / 1000, timezone.utc).date()
@@ -22,6 +23,7 @@ def from_usace(value) -> date | None:
         return datetime.strptime(str(value)[:9], "%d-%b-%y").date()
     except ValueError:
         return None
+
 
 def from_usace_or_slash(value) -> date | None:
     try:

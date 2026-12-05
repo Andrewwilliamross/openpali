@@ -60,3 +60,7 @@ evidence-api:
 
 evidence-web:
 	npm --prefix web run dev
+
+.PHONY: daily
+daily:
+	PYTHONPATH=pipeline OMP_NUM_THREADS=3 pipeline/.venv/bin/python -m openpali.daily $(DAILY_ARGS)

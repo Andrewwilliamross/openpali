@@ -28,8 +28,10 @@ def test_resume_and_reject_duplicate_or_missing(tmp_path):
         with pytest.raises(ValueError):
             require_inventory(ids, got)
     source = next(s for s in sources() if s["snapshot"].get("kind") == "json_list")
-    with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=projects))) as http:
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda req: httpx.Response(200, json=projects))
+    ) as http:
         collect(tmp_path, Client(http, 0), [source])
     collect(tmp_path, None, [source])
     assert len(list((tmp_path / "attempts").iterdir())) == 2
-    assert rows_at(tmp_path/source["id"]) == projects
+    assert rows_at(tmp_path / source["id"]) == projects

@@ -1,13 +1,31 @@
 import re
 from collections import defaultdict
 
+
 def street_key(address) -> str:
     """'224 N Aderno Way' and '224 ADERNO WAY' are the same lot."""
-    return re.sub(r"\s+", " ", re.sub(r"^(\d+)\s+[NSEW]\s+", r"\1 ", str(address or "").upper().strip()))
+    return re.sub(
+        r"\s+",
+        " ",
+        re.sub(r"^(\d+)\s+[NSEW]\s+", r"\1 ", str(address or "").upper().strip()),
+    )
 
 
-SUFFIXES = {"AVENUE": "AVE", "STREET": "ST", "DRIVE": "DR", "ROAD": "RD", "PLACE": "PL", "BOULEVARD": "BLVD",
-            "LANE": "LN", "COURT": "CT", "TERRACE": "TER", "HIGHWAY": "HWY", "TRAIL": "TRL", "CIRCLE": "CIR"}
+SUFFIXES = {
+    "AVENUE": "AVE",
+    "STREET": "ST",
+    "DRIVE": "DR",
+    "ROAD": "RD",
+    "PLACE": "PL",
+    "BOULEVARD": "BLVD",
+    "LANE": "LN",
+    "COURT": "CT",
+    "TERRACE": "TER",
+    "HIGHWAY": "HWY",
+    "TRAIL": "TRL",
+    "CIRCLE": "CIR",
+}
+
 
 def address_key(address) -> str:
     """Looser than ``street_key``: also folds 'AVENUE' into 'AVE'. For sources that carry only a typed address."""

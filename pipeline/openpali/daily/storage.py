@@ -1,4 +1,5 @@
 """Local transaction boundaries. Publish only complete files and directories."""
+
 import gzip
 import hashlib
 import json
@@ -13,7 +14,9 @@ def now():
 
 
 def encode(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
 
 
 def digest(body):

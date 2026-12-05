@@ -38,8 +38,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
-from .timeline import FIRE, OUT, STAGES
-from .stages import PASSED
+from .dates import FIRE
+from .timeline import OUT
+from .stages import PASSED, STAGES
 
 TOP = len(STAGES) - 1          # occupancy
 HORIZON = 520                  # weeks simulated forward

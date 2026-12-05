@@ -1,5 +1,5 @@
 """Verify raw bytes and source contracts before admitting rows to the private validated store."""
-import gzip
+
 import json
 import math
 import os
@@ -19,11 +19,20 @@ class SchemaError(ValueError):
 def valid(kind, value):
     if kind in {"string", "text", "esriFieldTypeGlobalID", "esriFieldTypeString"}:
         return isinstance(value, str)
-    if kind in {"integer", "esriFieldTypeOID", "esriFieldTypeInteger", "esriFieldTypeSmallInteger", "esriFieldTypeDate"}:
+    if kind in {
+        "integer",
+        "esriFieldTypeOID",
+        "esriFieldTypeInteger",
+        "esriFieldTypeSmallInteger",
+        "esriFieldTypeDate",
+    }:
         return type(value) is int
     if kind in {"number", "esriFieldTypeDouble"}:
         try:
-            return (type(value) in (int, float) or (kind == "number" and isinstance(value, str))) and math.isfinite(float(value))
+            return (
+                type(value) in (int, float)
+                or (kind == "number" and isinstance(value, str))
+            ) and math.isfinite(float(value))
         except ValueError:
             return False
     if kind == "calendar_date":
@@ -42,25 +51,34 @@ def validate(sid, layer, rows, *, legacy=False):
     fields = spec["fields"]
     advertised = {f["name"]: f for f in layer["fields"]}
     if advertised.keys() != fields.keys():
-        raise SchemaError(f"{sid} v{spec['version']} upstream fields changed: {sorted(advertised.keys() ^ fields.keys())}")
+        raise SchemaError(
+            f"{sid} v{spec['version']} upstream fields changed: {sorted(advertised.keys() ^ fields.keys())}"
+        )
     required = set()
     for k, (kind, mandatory) in fields.items():
         if mandatory:
             required.add(k)
-        if spec["mode"] in {"socrata", "arcgis_rest"} and not (legacy and spec["mode"] == "socrata"):
+        if spec["mode"] in {"socrata", "arcgis_rest"} and not (
+            legacy and spec["mode"] == "socrata"
+        ):
             if advertised[k].get("type") != kind:
                 raise SchemaError(f"{sid}.{k} upstream type changed")
     for i, row in enumerate(rows):
         if required - row.keys() or row.keys() - fields.keys():
             raise SchemaError(f"{sid} row {i} unexpected or missing fields")
-        for k,v in row.items():
+        for k, v in row.items():
             kind, mandatory = fields[k]
             if v is None:
                 ok = not mandatory or kind == "null"
             elif kind == "events":
                 width = 2 if k == "history" else 3
-                ok = isinstance(v,list) and all(isinstance(e,list) and len(e)==width and
-                    all(isinstance(x,str) for x in e) and valid("calendar_date", e[2 if k=="clearances" else 1]) for e in v)
+                ok = isinstance(v, list) and all(
+                    isinstance(e, list)
+                    and len(e) == width
+                    and all(isinstance(x, str) for x in e)
+                    and valid("calendar_date", e[2 if k == "clearances" else 1])
+                    for e in v
+                )
             else:
                 ok = valid(kind, v)
             if not ok:
@@ -68,11 +86,11 @@ def validate(sid, layer, rows, *, legacy=False):
 
 
 def ingest(sid, raw, root, *, legacy=False):
-    meta = json.loads((raw/"manifest.json").read_bytes())
+    meta = json.loads((raw / "manifest.json").read_bytes())
     rows = rows_at(raw)
     if meta["source_id"] != sid:
         raise SchemaError(f"{sid} source identity changed")
-    layer = (raw/"layer.json").read_bytes()
+    layer = (raw / "layer.json").read_bytes()
     if "schema_sha256" in meta and digest(layer) != meta["schema_sha256"]:
         raise SchemaError(f"{sid} metadata checksum mismatch")
     validate(sid, json.loads(layer), rows, legacy=legacy)
@@ -81,8 +99,8 @@ def ingest(sid, raw, root, *, legacy=False):
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
-            staged = Path(tmp)/"source"
-            write(staged/"rows.json.gz", (raw/"rows.json.gz").read_bytes())
-            write(staged/"manifest.json", encode({**meta,"schema_version":version}))
-            os.rename(staged,dest)
+            staged = Path(tmp) / "source"
+            write(staged / "rows.json.gz", (raw / "rows.json.gz").read_bytes())
+            write(staged / "manifest.json", encode({**meta, "schema_version": version}))
+            os.rename(staged, dest)
     return dest
