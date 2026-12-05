@@ -1,0 +1,16 @@
+[
+  {
+    "openpali_row_id": "row-mhq4.9kvd.34pg",
+    "permit": "25010 10000 03188",
+    "inspection": "Pre-Inspection",
+    "inspection_date": "2025-12-16T00:00:00.000",
+    "inspection_result": "Insp Cancelled"
+  },
+  {
+    "openpali_row_id": "row-b7fn_qu6h-bxrk",
+    "permit": "25010 10000 03188",
+    "inspection": "Footing/Foundation/Slab",
+    "inspection_date": "2025-12-16T00:00:00.000",
+    "inspection_result": "Insp Cancelled"
+  }
+]

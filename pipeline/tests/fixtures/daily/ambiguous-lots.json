@@ -1,0 +1,87 @@
+{
+  "competing_permits": [
+    {
+      "number": "25010-10000-04304",
+      "submitted": "2025-09-19",
+      "primary": true
+    },
+    {
+      "number": "25010-20000-05650",
+      "submitted": "2025-11-25",
+      "primary": true
+    },
+    {
+      "number": "25010-20000-05651",
+      "submitted": "2025-11-25",
+      "primary": false
+    },
+    {
+      "number": "25010-20000-06627",
+      "submitted": "2025-11-25",
+      "primary": false
+    },
+    {
+      "number": "25010-20000-06628",
+      "submitted": "2025-11-25",
+      "primary": false
+    },
+    {
+      "number": "25030-20000-08116",
+      "submitted": "2025-11-25",
+      "primary": false
+    },
+    {
+      "number": "25030-20000-08266",
+      "submitted": "2025-12-04",
+      "primary": false
+    },
+    {
+      "number": "25030-20001-08116",
+      "submitted": "2026-05-22",
+      "primary": false
+    },
+    {
+      "number": "25047-20000-01640",
+      "submitted": "2025-12-04",
+      "primary": false
+    },
+    {
+      "number": "26043-10000-02390",
+      "submitted": "2026-05-20",
+      "primary": false
+    },
+    {
+      "number": "26043-10000-02438",
+      "submitted": "2026-05-22",
+      "primary": false
+    },
+    {
+      "number": "26043-10000-02460",
+      "submitted": "2026-05-26",
+      "primary": false
+    },
+    {
+      "number": "26043-10002-02436",
+      "submitted": "2026-07-22",
+      "primary": false
+    }
+  ],
+  "shared_address": [
+    {
+      "AIN": "4414021017",
+      "SITUSADDRESS": "16001 PACIFIC COAST HWY"
+    },
+    {
+      "AIN": "4414021020",
+      "SITUSADDRESS": "16001 PACIFIC COAST HWY"
+    },
+    {
+      "AIN": "4414021023",
+      "SITUSADDRESS": "16001 PACIFIC COAST HWY"
+    },
+    {
+      "AIN": "4414021024",
+      "SITUSADDRESS": "16001 PACIFIC COAST HWY"
+    }
+  ]
+}

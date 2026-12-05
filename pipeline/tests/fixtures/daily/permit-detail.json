@@ -1,0 +1,316 @@
+{
+  "detail": [
+    [
+      "Application / Permit",
+      "25010-10000-03188"
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "Permit Application Status History",
+      "rows": [
+        [
+          "Submitted",
+          "7/23/2025",
+          ""
+        ],
+        [
+          "Assigned to Plan Check Engineer",
+          "7/24/2025",
+          ""
+        ],
+        [
+          "Corrections Issued",
+          "7/27/2025",
+          ""
+        ],
+        [
+          "Quality Review Completed",
+          "7/29/2025",
+          ""
+        ],
+        [
+          "Plan Check Approved",
+          "9/11/2025",
+          ""
+        ],
+        [
+          "Issued",
+          "10/10/2025",
+          ""
+        ]
+      ],
+      "tag": "TABLE"
+    },
+    {
+      "heading": "Permit Application Clearance Information",
+      "rows": [
+        [
+          "Eng Process Fee Ord 176,300",
+          "Cleared",
+          "7/28/2025",
+          ""
+        ],
+        [
+          "Permit",
+          "Cleared",
+          "7/28/2025",
+          ""
+        ],
+        [
+          "Roof/Waste drainage to street",
+          "Cleared",
+          "7/28/2025",
+          ""
+        ],
+        [
+          "Sewer availability",
+          "Cleared",
+          "7/28/2025",
+          ""
+        ],
+        [
+          "Trees in Parkway",
+          "Cleared",
+          "7/31/2025",
+          ""
+        ],
+        [
+          "BHO/Hillside ordinance",
+          "Cleared",
+          "8/1/2025",
+          ""
+        ],
+        [
+          "Hydrant and Access approval",
+          "Cleared",
+          "8/7/2025",
+          ""
+        ],
+        [
+          "Low Impact Development (LID)",
+          "Cleared",
+          "8/22/2025",
+          ""
+        ],
+        [
+          "Grading Pre-Inspection",
+          "Cleared",
+          "9/11/2025",
+          ""
+        ]
+      ],
+      "tag": "TABLE"
+    },
+    {
+      "heading": "Inspection Request History",
+      "rows": [
+        [
+          "Excavation/Setback/Form/Re-Bar",
+          "12/16/2025",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "Excavation/Setback/Form/Re-Bar",
+          "12/17/2025",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "Footing/Foundation/Slab",
+          "12/17/2025",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "Pre-Inspection",
+          "12/17/2025",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "Excavation/Setback/Form/Re-Bar",
+          "12/18/2025",
+          "Partial Approval",
+          ""
+        ],
+        [
+          "Floor/Roof Diaphrgm/Shear Wall",
+          "2/4/2026",
+          "Partial Approval",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "2/4/2026",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "PLUMBING-Rough",
+          "2/4/2026",
+          "Partial Approval",
+          ""
+        ],
+        [
+          "Floor/Roof Diaphrgm/Shear Wall",
+          "4/2/2026",
+          "Partial Approval",
+          ""
+        ],
+        [
+          "Footing/Foundation/Slab",
+          "4/2/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "ELECTRICAL-Rough",
+          "6/23/2026",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "6/23/2026",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "Interior/Exterior Lathing",
+          "6/23/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "PLUMBING-Rough",
+          "6/23/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "Interior/Exterior Lathing",
+          "6/29/2026",
+          "Not Ready for Inspection",
+          ""
+        ],
+        [
+          "ELECTRICAL-Rough",
+          "7/1/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "7/1/2026",
+          "No Access for Inspection",
+          ""
+        ],
+        [
+          "PLUMBING-Rough",
+          "7/1/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "7/7/2026",
+          "No Access for Inspection",
+          ""
+        ],
+        [
+          "Interior/Exterior Lathing",
+          "7/7/2026",
+          "Partial Approval",
+          ""
+        ],
+        [
+          "ELECTRICAL-Rough",
+          "7/16/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "7/16/2026",
+          "Corrections Issued",
+          ""
+        ],
+        [
+          "BUILDING-Rough-Frame",
+          "7/29/2026",
+          "Conditional Approval",
+          ""
+        ],
+        [
+          "ELECTRICAL-Rough",
+          "7/29/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "Green Building Rough",
+          "7/29/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "7/29/2026",
+          "Conditional Approval",
+          ""
+        ],
+        [
+          "PLUMBING-Rough",
+          "7/29/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "Verify Sprinkler Sign Off",
+          "7/29/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "BUILDING-Rough-Frame",
+          "8/19/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "HVAC-Rough",
+          "8/19/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "Insulation",
+          "8/19/2026",
+          "Conditional Approval",
+          ""
+        ],
+        [
+          "Drywall Nailing",
+          "8/26/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "Insulation",
+          "8/26/2026",
+          "Approved",
+          ""
+        ],
+        [
+          "Gas Test",
+          "9/9/2026",
+          "Not Ready for Inspection",
+          ""
+        ]
+      ],
+      "tag": "TABLE"
+    }
+  ]
+}

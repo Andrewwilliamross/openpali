@@ -1,0 +1,34 @@
+{
+  "ladbs_wf_permits_tbl": [
+    {
+      "APN": "4409-004-001",
+      "ADDRESS": "1201 N VILLA WOODS DR",
+      "SUBMIT_DATE": 1753228800000,
+      "PERMIT": "25010-10000-03188",
+      "PERMIT_TYPE": "Bldg-New",
+      "ZONE_USE_DESC": "Dwelling - Single Family",
+      "PALISADES_WF_REBUILD": "Rebuild"
+    },
+    {
+      "APN": "4415-016-014",
+      "ADDRESS": "16901 W SUNSET BLVD",
+      "SUBMIT_DATE": 1762905600000,
+      "PERMIT": "22030-30002-02173",
+      "PERMIT_TYPE": "Grading",
+      "ZONE_USE_DESC": "Grading - Hillside",
+      "PALISADES_WF_REBUILD": "No"
+    }
+  ],
+  "lacounty_debris_parcels": [
+    {
+      "AIN": "4409004001",
+      "SITUSADDRESS": "1201 VILLA WOODS DR",
+      "FSO_PKG_APPROVED_USACE": null
+    },
+    {
+      "AIN": "4412013017",
+      "SITUSADDRESS": "677 VIA DE LA PAZ",
+      "FSO_PKG_APPROVED_USACE": "22-MAR-25 09.37.30.000000 PM"
+    }
+  ]
+}

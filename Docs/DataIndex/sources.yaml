@@ -1,0 +1,2426 @@
+# OpenPali data index — the single registry of every public data location we know of.
+# Machine-read by pipeline/openpali/discovery/snapshot.py (entries with snapshot.enabled)
+# and rendered for people by `make data-index` into Docs/DataIndex/STATUS.md, which adds
+# the live timestamps (last changed upstream, last ingested by OpenPali).
+#
+# Rules: add a source here BEFORE writing code against it. `usage` must say honestly
+# what OpenPali does with it today: snapshot (raw daily archive) | ledger (normalised
+# into the platform database) | evidence (static map release) | trajectory (per-lot
+# timeline and stage forecast, pipeline/openpali/trajectory) | sampled | none.
+schema_version: 1
+sources:
+- id: ladbs_wf_permits
+  name: LADBS Palisades recovery permits
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/LADBS_WF_Fire_Data_Palisades_Recovery_Area/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  - apn
+  one_row_per: permit or plan-check application (current state only; upstream overwrites)
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - ledger
+  - evidence
+  usage_notes: Ledger adapter keeps 13 of 35 fields; snapshot keeps all.
+  snapshot:
+    enabled: true
+    where: 1=1
+    upstream_timestamp_field: Imported_DT
+- id: ladbs_wf_inspections
+  name: LADBS Palisades latest scheduled inspection per permit
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/ArcGIS/rest/services/LADBS_WF_Inspection_Data_tbl_Palisades_Recovery_Area/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  one_row_per: permit (its most recent inspection request; overwritten by the next one)
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - ledger
+  usage_notes: Each missed day loses inspection steps permanently. No outcomes, only requests.
+  snapshot:
+    enabled: true
+    where: 1=1
+    upstream_timestamp_field: Imported_DT
+- id: lacounty_debris_parcels
+  name: LA County parcels, damage and debris removal (Palisades fire, all damage classes)
+  agency: LA County Public Works
+  jurisdiction: City of LA, Malibu, unincorporated
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Parcels_Debris_Removal_Public/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  one_row_per: parcel
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - ledger
+  - evidence
+  - trajectory
+  usage_notes: Ledger and evidence paths filter to destroyed parcels only; snapshot keeps every Palisades-fire parcel.
+  snapshot:
+    enabled: true
+    where: FIRE_NAME='Palisades'
+- id: ladbs_wf_permits_tbl
+  name: LADBS Palisades recovery permits, full table (includes permits the map layer drops for lack of a location)
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/LADBS_WF_Fire_Data_tbl_Palisades_Recovery_Area/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  - apn
+  one_row_per: permit or plan-check application (current state only)
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - trajectory
+  usage_notes: Superset of ladbs_wf_permits; should replace it as the permit authority.
+  snapshot:
+    enabled: true
+    where: 1=1
+    upstream_timestamp_field: Imported_DT
+- id: ladbs_called_inspections
+  name: LADBS called inspections with results (citywide)
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/Called_Inspections_Today/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  one_row_per: inspection event (multiple per permit)
+  history_retained_upstream: unknown
+  usage:
+  - snapshot
+  usage_notes: Only known feed with inspection outcomes. Upstream last edit was 2026-10-24 when found; watch whether it resumes.
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: lacounty_epicla_fire_cases
+  name: LA County EPIC-LA rebuild cases, Eaton and Palisades
+  agency: LA County Public Works
+  jurisdiction: unincorporated LA County
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPICLA_Eaton_Palisades/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - ain
+  - case_number
+  one_row_per: permit case (several per parcel)
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: lacounty_epicla_holds
+  name: LA County parcels with EPIC-LA holds
+  agency: LA County Public Works
+  jurisdiction: unincorporated LA County
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Parcels_EPIC-LA_Holds/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - ain
+  one_row_per: parcel hold
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: lacity_boe_permits_palisades
+  name: Bureau of Engineering permits, Palisades recovery area
+  agency: LA Bureau of Engineering
+  jurisdiction: City of Los Angeles
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/BOE_Permits_Palisades_Recovery_Area/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  - location
+  one_row_per: street or sewer permit
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  usage_notes: Needs a spatial join to parcels.
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: lacity_roe_status_parcels
+  name: LA City right-of-entry status parcels
+  agency: City of Los Angeles
+  jurisdiction: City of Los Angeles
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/LA_City_Public_ROE_Status_Parcels/FeatureServer/1
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  one_row_per: parcel
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  usage_notes: Last edited upstream 2026-02; snapshotted to detect any change.
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: lacity_planning_rebuild_permit_statuses
+  name: City Planning Pacific Palisades rebuild permit statuses (plan-check stage detail)
+  agency: LA City Planning
+  jurisdiction: City of Los Angeles
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Pacific_Palisades_Rebuild_Permits_Statuses/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit_number
+  one_row_per: permit
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  usage_notes: Last edited upstream 2025-11; kept for its plan-check stage vocabulary and as a historical point in time.
+  snapshot:
+    enabled: true
+    where: 1=1
+- id: epa_phase1_parcel_status
+  name: US EPA Phase 1 hazardous-material clearance status by parcel (Palisades)
+  agency: US EPA Region 9
+  jurisdiction: whole Palisades fire footprint
+  url: https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/SoCalFires2025_PublicStatusNightly/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  - address
+  one_row_per: parcel
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  usage_notes: Static since 2025-02-25. "Deferred to Phase 2" means hazmat was not cleared by EPA and passed to the debris program; it is not completion.
+  snapshot:
+    enabled: true
+    where: FireName='Palisades'
+- id: ladbs_inspections_history
+  name: LADBS inspections with results, full history (Building and Safety Inspections)
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://data.lacity.org/resource/9w5z-rg2h.json
+  access_method: socrata
+  lookup_keys:
+  - permit_number
+  one_row_per: inspection request and its result (many per permit, history retained)
+  history_retained_upstream: true
+  usage:
+  - snapshot
+  - trajectory
+  usage_notes: The construction-progress source. Permit numbers use spaces here, dashes elsewhere. No APN column.
+  snapshot:
+    enabled: true
+    key_field: permit
+    key_format: space
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT
+- id: ladbs_permits_issued_open_data
+  name: LADBS building permits issued 2020 to present (valuation, square footage, construction type, plan-check unit)
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://data.lacity.org/resource/pi9x-tg5x.json
+  access_method: socrata
+  lookup_keys:
+  - permit_number
+  - apn
+  one_row_per: issued permit
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - trajectory
+  snapshot:
+    enabled: true
+    key_field: permit_nbr
+    key_format: dash
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT
+- id: ladbs_permits_submitted_open_data
+  name: LADBS building permits submitted 2020 to present
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://data.lacity.org/resource/gwh9-jnip.json
+  access_method: socrata
+  lookup_keys:
+  - permit_number
+  - apn
+  one_row_per: submitted permit application
+  history_retained_upstream: false
+  usage:
+  - snapshot
+  - ledger
+  - trajectory
+  usage_notes: Ledger stores a subset of columns for reconciliation only.
+  snapshot:
+    enabled: true
+    key_field: permit_nbr
+    key_format: dash
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT
+- id: ladbs_certificates_of_occupancy_open_data
+  name: LADBS certificates of occupancy (includes contractor licence, storeys, floor area)
+  agency: LA Dept of Building and Safety
+  jurisdiction: City of Los Angeles
+  url: https://data.lacity.org/resource/3f9m-afei.json
+  access_method: socrata
+  lookup_keys:
+  - permit_number
+  one_row_per: certificate of occupancy
+  history_retained_upstream: true
+  usage:
+  - snapshot
+  - ledger
+  usage_notes: Contains personal names of applicants and licence holders; do not publish those columns.
+  snapshot:
+    enabled: true
+    key_field: pcis_permit
+    key_format: dash
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT
+- id: epicla_case_history_countywide
+  name: EPICLA_Case_History
+  agency: RmCCgQtiZLDCtblq — LA County DPW (dpwgis_lacounty), item b2a835d49c194029a525fb60cf24aa59 'LA County Permitting (EPIC-LA
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPIC-LA_Case_History_view/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: case x spatial record — 932,791 rows over 664,815 distinct CASENUMBER and 189,716 distinct MAIN_AIN (a case spanning several parcels repeats, ~1.4 rows/case)
+  history_retained_upstream: 'yes in the useful sense — the full permit history of every county parcel back to the start of EPIC-LA, so you can see a parcel''s pre-fire permitting behaviour, '
+  value_for_prediction: 'high — base-rate calibration plus parcel permit history. Caveat: maxRecordCount 2000 and no sensible server-side spatial filter for the Palisades city area, so ingest by where-clause
+    (DISASTER_TYPE / DISASTER_LOSS, or MAIN_AIN in your parcel list) rather than full download.'
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#epicla_case_history_countywide
+- id: la_parcels_in_palisades_fire_perimeter
+  name: LA_Parcels_in_Palisades_Fire_Perimeter
+  agency: 7nsPwEMP38bSkCjy — City of Los Angeles GeoHub, item ff1e15c361354008a6cbc1fea5e052b0
+  jurisdiction: ''
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/LA_Parcels_in_Palisades_Fire_Perimeter/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: parcel inside the Palisades fire perimeter, City of LA side (12,188 parcels)
+  history_retained_upstream: ''
+  value_for_prediction: high as a label source, medium as a live feed — the owner-intent and nuisance columns are strong features, but the layer has not been edited since Oct 2025, so use it for retrospective
+    labels and take current status from the county feed.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - snapshot
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#la_parcels_in_palisades_fire_perimeter
+  snapshot:
+    enabled: true
+    where: 1=1
+  usage_notes: City-side parcel list with owner opt-in/opt-out and nuisance status; upstream frozen since Oct 2025.
+- id: parcels_with_dins_for_reporting
+  name: Parcels_with_DINS_data_for_Reporting
+  agency: RmCCgQtiZLDCtblq — LA County Planning, item e7df83624fb1471e997e2edf01334568
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Parcels_with_DINS_data_for_Reporting/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: parcel, unincorporated county only
+  history_retained_upstream: ''
+  value_for_prediction: high — cheap, strong, and already parcel-joined plan-check friction features. Unincorporated only, so pair with the City's own overlay services for Palisades proper (maps.lacity.org/lahub
+    Geotechnical_and_Hydrological_Information, Special_Areas).
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#parcels_with_dins_for_reporting
+- id: ladbs_palisade_damage_assessment
+  name: Palisade_Damage_assessment
+  agency: Tt2iDHouBsS4VJzu — LADBS AGOL org, item 1c5b25964dbe483fbe651ad373c9492d
+  jurisdiction: ''
+  url: https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/Palisade_Damage_assessment/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: building (BLD_ID), not parcel — 12,308 buildings
+  history_retained_upstream: ''
+  value_for_prediction: medium — strong structural covariates (stories, construction type, occupancy) that should shift rebuild duration, but frozen at May 2025 so it is a baseline-conditions snapshot,
+    not a status feed.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#ladbs_palisade_damage_assessment
+- id: eaton_palisades_debris_removal_damagedstructures
+  name: DamagedStructures
+  agency: RmCCgQtiZLDCtblq — LA County DPW, item 3a039a3d24f14372a8d9547e003090aa
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Eaton_and_Palisades_Fires_Debris_Removal/FeatureServer/3
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: damaged structure (DINS record)
+  history_retained_upstream: ''
+  value_for_prediction: medium — SAP placard adds an inspection-outcome dimension to damage; the Applications schema is documentation value rather than data value.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#eaton_palisades_debris_removal_damagedstructures
+- id: eaton_fire_geotechnical_assessment
+  name: Sheet1
+  agency: RmCCgQtiZLDCtblq — LA County
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Eaton_Fire___Geotechnical_Assessment/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: address/parcel flagged for a potential geotechnical hazard
+  history_retained_upstream: ''
+  value_for_prediction: medium — tiny (325 parcels) but, where present, a strong and otherwise invisible delay cause on the Eaton side.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#eaton_fire_geotechnical_assessment
+- id: postfire_debris_flow_hazards_county
+  name: multi-layer service (36 layers)
+  agency: RmCCgQtiZLDCtblq — LA County DPW (dpwgis_lacounty), item c940b2937a7e4554bccc436c92bef195
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Post-Fire_Debris_Flow_Hazards_View_(Public_Use)/FeatureServer
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: parcel AIN (impacted-properties layers) or hazard polygon (potential-hazard layers)
+  history_retained_upstream: no, but the Phase 1 / 2 / 3 split is an escalating-severity ladder per parcel
+  value_for_prediction: medium — seasonal/geographic delay driver, cheap to join on AIN, and actively refreshed.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#postfire_debris_flow_hazards_county
+- id: rebuild_permits_issued_dev
+  name: EPIC_LA_Case_History_Locations
+  agency: RmCCgQtiZLDCtblq — LA County DPW (dpwgis_lacounty)
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Rebuild_Permits_Issued_DEV/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: case, pre-filtered to permit-issued-or-later
+  history_retained_upstream: ''
+  value_for_prediction: low — redundant. Ingest EPICLA_Eaton_Palisades instead and filter locally.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#rebuild_permits_issued_dev
+- id: epicla_county_recovery_and_temp_housing
+  name: EPIC_LA_Case_History_Locations
+  agency: RmCCgQtiZLDCtblq — LA County DPW
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPICLA_County_Recovery/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: case
+  history_retained_upstream: ''
+  value_for_prediction: low
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#epicla_county_recovery_and_temp_housing
+- id: firedamagedproperties_epicla
+  name: FireDamagedProperties_EpicLA
+  agency: RmCCgQtiZLDCtblq — LA County DPW
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/FireDamagedProperties_EpicLA/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: parcel tag
+  history_retained_upstream: ''
+  value_for_prediction: low
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#firedamagedproperties_epicla
+- id: recovery_damage_inspection_view
+  name: Damage Inspection
+  agency: RmCCgQtiZLDCtblq — LA County OEM (source table EOC.OEM.RECOVERY_DINS)
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Recovery_Damage_Inspection_View/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: damage inspection record from an earlier incident
+  history_retained_upstream: ''
+  value_for_prediction: low — false positive on name; recorded so it is not re-investigated.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#recovery_damage_inspection_view
+- id: palisades_water_data
+  name: POSTFIRE_0
+  agency: RmCCgQtiZLDCtblq — LA County Planning, item 01064d6eeb6645f3b48a1744c5a3340f
+  jurisdiction: ''
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Palisades_Water_Data/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: structure (DINS record enriched with water-service attributes)
+  history_retained_upstream: ''
+  value_for_prediction: low-medium — the utility-status layer the project hoped for does not exist publicly; this is the nearest approximation.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#palisades_water_data
+- id: sce_altadena_rebuild_linework
+  name: Altadena_Rebuild_Linework
+  agency: z6hI6KRjKHvhNO0r — Southern California Edison EOC (SCE_EOC), item 8df4981d01e2481c93938f60cf163d7a
+  jurisdiction: ''
+  url: https://services5.arcgis.com/z6hI6KRjKHvhNO0r/arcgis/rest/services/Altadena_Rebuild_Linework_Customer_Prod/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: undergrounding/rebuild line segment project
+  history_retained_upstream: ''
+  value_for_prediction: 'medium on the Eaton side, none on the Palisades side. The asymmetry is itself worth recording: there is no public LADWP analogue.'
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#sce_altadena_rebuild_linework
+- id: myla311_requests_palisades_recovery
+  name: MyLA311_Requests_Import_Palisades_Recovery_Area
+  agency: 7nsPwEMP38bSkCjy — City of Los Angeles GeoHub (boegis_lahub), item 53407421ffff4d07af3dc8c8c73b089c
+  jurisdiction: ''
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/MyLA311_Requests_Import_Palisades_Recovery_Area/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: 311 service request
+  history_retained_upstream: no per-request history, but many requests per address accumulate over time
+  value_for_prediction: low-medium — noisy and address-matched rather than parcel-keyed; a feature of last resort.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#myla311_requests_palisades_recovery
+- id: wildfirerecovery_mapserver
+  name: WildfireRecovery (verified — the brief's 'reported but unverified' endpoint is real)
+  agency: City of Los Angeles — on-premises ArcGIS Server 10.71 (lahub)
+  jurisdiction: ''
+  url: https://maps.lacity.org/lahub/rest/services/WildfireRecovery/MapServer
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: same as the AGOL copies
+  history_retained_upstream: ''
+  value_for_prediction: medium — operational value (bulk access, geocode lookup) rather than new attributes.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#wildfirerecovery_mapserver
+- id: lacity_geotech_hydro_overlays
+  name: '17 layers: Alquist Priolo Earthquake Fault Zones (0), Geological Faults (1), Preliminary Fault Rupture Study Areas (2), Quaternary Faults 2010 (3), Landslide (4'
+  agency: City of Los Angeles — on-premises (lahub)
+  jurisdiction: ''
+  url: https://maps.lacity.org/lahub/rest/services/Geotechnical_and_Hydrological_Information/MapServer
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: hazard zone polygon
+  history_retained_upstream: ''
+  value_for_prediction: medium-high as derived per-parcel booleans — do the spatial join once and store flags. Prefer the LADBS hosted copies (Fault_Zones_WFL1, Landslide_zone, Liquefaction_Zones, Methane_Zones_WFL1,
+    Hillside_Grading_Area) since hosted FeatureServers paginate reliably.
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#lacity_geotech_hydro_overlays
+- id: calfire_postfire_master_known
+  name: POSTFIRE
+  agency: jUJYIo9tSA7EHvfZ — CAL FIRE
+  jurisdiction: ''
+  url: https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/POSTFIRE_MASTER_DATA_SHARE/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: damaged structure, statewide since 2013
+  history_retained_upstream: ''
+  value_for_prediction: high, already held
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#calfire_postfire_master_known
+- id: misc_context_layers
+  name: context layers checked and found low-value for per-home timing
+  agency: mixed
+  jurisdiction: ''
+  url: multiple — see sample_note
+  access_method: arcgis_rest
+  lookup_keys: null
+  one_row_per: various
+  history_retained_upstream: ''
+  value_for_prediction: low
+  confidence: verified
+  access_notes: ''
+  usage:
+  - none
+  researched_in: data/research/source-map/arcgis_enumeration.yaml#misc_context_layers
+- id: lahub_wfr_ladbs_permit_table
+  name: LADBS_WF_Fire_Data / LADBS_WF_Fire_Data_tbl (wildfire permit master)
+  agency: LADBS
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/WildfireRecovery/MapServer/3
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit number
+  - address
+  - apn
+  one_row_per: '[''building/grading/pool/demolition permit with plan-check milestones and wildfire eligibility determination'']'
+  history_retained_upstream: overwrite. Only the CURRENT status of each permit is kept; the milestone date columns are the only history and they are date-only (no time).
+  value_for_prediction: high — but the project already ingests the AGOL mirror. The new information here is (a) the "Rebuild" literal, (b) the DAYS_TO_* derived fields, (c) a data caveat below.
+  confidence: verified
+  access_notes: as service root.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lahub_wfr_ladbs_permit_table
+- id: lahub_wfr_ladbs_inspection_table
+  name: LADBS_WF_Inspection_Data_tbl (latest inspection per permit)
+  agency: LADBS
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/WildfireRecovery/MapServer/4
+  access_method: arcgis_rest
+  lookup_keys:
+  - permit number
+  - address
+  one_row_per: '[''most recent scheduled/known inspection per permit'']'
+  history_retained_upstream: NO — one row per permit, overwritten. This is the project's current inspection source and it is the main reason to add socrata_building_safety_inspections below
+  value_for_prediction: medium — superseded for history by the Socrata inspections dataset, but it is the only place carrying INSPECTOR and the wildfire eligibility flag together.
+  confidence: verified
+  access_notes: as service root.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lahub_wfr_ladbs_inspection_table
+- id: lahub_wfr_boe_permits
+  name: BOE_Permits (Bureau of Engineering right-of-way permits, Palisades recovery area)
+  agency: Bureau of Engineering (BOE)
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/WildfireRecovery/MapServer/7
+  access_method: arcgis_rest
+  lookup_keys:
+  - address
+  - permit number
+  - BOE reference number
+  one_row_per: '[''Class (A) permit'', ''and by implication B/E/revocable permits — driveway approach'', ''curb'', ''sidewalk'', ''curb drain'', ''sewer lateral and other work in the public right of way'']'
+  history_retained_upstream: overwrite, and the layer name is "boe_permits_ACTIVE_..." so CLOSED permits likely drop out of the snapshot entirely. Daily snapshots are required or you will l
+  value_for_prediction: high — adds the off-site/right-of-way work stream and its scheduled start/end windows, which is a distinct and currently invisible gate on occupancy.
+  confidence: verified
+  access_notes: no auth. Geometry is polygon. Note the companion portal engpermits.lacity.org is WAF-blocked (see boe_apermits_public_portal) — this layer is the only automatable route to BOE permit data
+    found.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lahub_wfr_boe_permits
+- id: lahub_wfr_bss_material_permits
+  name: BSS_Building_Material_Permits (street material / dumpster / office trailer permits)
+  agency: StreetsLA — Bureau of Street Services (BSS)
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/WildfireRecovery/MapServer/6
+  access_method: arcgis_rest
+  lookup_keys:
+  - address
+  - permit number
+  one_row_per: '[''permit to place building material'', ''trash bin'', ''office trailer or equipment in the public street adjacent to a construction site'']'
+  history_retained_upstream: overwrite; expired permits were still present (a 2024 window was in the snapshot), so some history survives, but do not rely on it — snapshot daily.
+  value_for_prediction: high — cheapest available proxy for "is anyone actually building on this lot right now", plus the contractor name for contractor-level velocity features.
+  confidence: verified
+  access_notes: no auth.
+  usage:
+  - snapshot
+  - trajectory
+  usage_notes: Materials or bins in the street next to a site, matched to lots by street address. Upstream drops expired permits, so the daily archive is the history.
+  snapshot:
+    enabled: true
+    where: 1=1
+    upstream_timestamp_field: StartDate
+  researched_in: data/research/source-map/city.yaml#lahub_wfr_bss_material_permits
+- id: socrata_ladbs_permit_dataset_family
+  name: LADBS permit dataset family on Socrata (submitted/issued x building/electrical/ mechanical x three date eras)
+  agency: LADBS
+  jurisdiction: city
+  url: https://data.lacity.org/browse?q=Building%20and%20Safety
+  access_method: socrata
+  lookup_keys:
+  - permit number
+  - address
+  - apn
+  - pin
+  - zip
+  one_row_per: '[''building'', ''electrical and mechanical permits'', ''split by SUBMITTED vs ISSUED and by era (before 2010 / 2010-2019 / 2020-present)'']'
+  history_retained_upstream: partial — current status per permit, milestone dates retained
+  value_for_prediction: high for the electrical/mechanical issued sets (trade rough-in timing); medium for the era archives (pre-fire parcel complexity)
+  confidence: partially_verified
+  access_notes: as socrata_building_safety_inspections. The catalogue API (api.us.socrata.com/api/catalog/v1?domains=data.lacity.org&q=...) is the reliable way to enumerate — note that a q=palisades search
+    returns ZERO results, because none of these datasets are tagged with the fire; you must search by department and filter by zip_code/geometry yourself.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_ladbs_permit_dataset_family
+- id: socrata_ladbs_inspections_by_permit_status
+  name: LADBS Inspections-By Permit Status
+  agency: LADBS
+  jurisdiction: city
+  url: https://data.lacity.org/resource/2w4b-a48u.json
+  access_method: socrata
+  lookup_keys:
+  - permit number
+  one_row_per: '[''permit number to permit status crosswalk only'']'
+  history_retained_upstream: overwrite
+  value_for_prediction: low — a lookup table with a truncated key; superseded entirely by the permit datasets. Recorded so the team does not waste time on it.
+  confidence: verified
+  access_notes: as above.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_ladbs_inspections_by_permit_status
+- id: socrata_ladbs_code_enforcement_cases
+  name: Building and Safety - Code Enforcement Case, Open (N) and Closed (N)
+  agency: LADBS
+  jurisdiction: city
+  url: https://data.lacity.org/resource/u82d-eh7z.json
+  access_method: socrata
+  lookup_keys:
+  - case number
+  - address
+  - PIN
+  one_row_per: '[''code enforcement / nuisance / zoning violation case'', ''opened and closed'']'
+  history_retained_upstream: yes via adddttm/resdttm, but the open/closed split means a case disappears from one dataset and appears in the other
+  value_for_prediction: low to medium — very low volume in 90272 (9 cases), so it is a rare event, but when present it is a strong delay flag. Cheap to ingest; keep as a feature, not a core source.
+  confidence: verified
+  access_notes: as above.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_ladbs_code_enforcement_cases
+- id: agol_palisades_recovery_dashboard
+  name: Pacific Palisades Recovery by the Numbers Dashboard (Public) + its web map
+  agency: City of Los Angeles (LAHub)
+  jurisdiction: city
+  url: https://www.arcgis.com/apps/dashboards/3db036bc3c094cac860d8b842180bbe9
+  access_method: dashboard_backend
+  lookup_keys:
+  - n/a — the dashboard aggregates; its BACKING LAYERS are per-parcel
+  one_row_per: '[''headline recovery counts'', ''composed from the eleven backing layers below'']'
+  history_retained_upstream: no — a dashboard renders current state only
+  value_for_prediction: high (indirect) — worthless as an aggregate, invaluable as the city's own map of which per-parcel services define each rebuild phase.
+  confidence: verified
+  access_notes: anonymous arcgis.com sharing API. No token required for public items. `GET /sharing/rest/search?q=orgid:7nsPwEMP38bSkCjy AND <term>&f=json` is the single most productive enumeration call
+    found in this whole exercise — it returned 29 Palisades items and 27 wildfire items including every feature service above.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#agol_palisades_recovery_dashboard
+- id: tetratech_roe_status_parcels
+  name: LA Public ROE Status Parcels (debris-removal contractor tracker)
+  agency: Tetra Tech (debris removal contractor) on behalf of CalOES / LA County, consumed by the City of LA recovery dashboard
+  jurisdiction: contractor / county (referenced by the City of LA public dashboard)
+  url: https://gis.tdr.tetratech.com/arcgis/rest/services/RT/CA_LA_Public_ROE_Status_Parcels/MapServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  - ain
+  - ROE number
+  - address
+  one_row_per: '[''right-of-entry election and debris-removal status per parcel'', ''with the final sign-off document link'']'
+  history_retained_upstream: no event history — current status plus Transmitted_Date only
+  value_for_prediction: medium to high — the blocker flags (Trust_Issue, ID_Issue, Specialized_Review) and foundation_options are explanatory variables nothing else exposes, but the layer is frozen at 2025-10-02
+    so it only helps for parcels cleared before then.
+  confidence: verified
+  access_notes: no auth, no token. Not a city host — a contractor host. No robots.txt check performed on this host. Keep volume low and filter server-side; 806k rows in the LOS ANGELES filter alone.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#tetratech_roe_status_parcels
+- id: usace_debris_parcels_public
+  name: USACE Debris Parcels Southern California (Public)
+  agency: US Army Corps of Engineers, consumed by the City of LA recovery dashboard
+  jurisdiction: federal (referenced by the City of LA public dashboard)
+  url: https://jecop-public.usace.army.mil/arcgis/rest/services/USACE_Debris_Parcels_Southern_California_Public/MapServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  - address
+  one_row_per: '[''USACE Phase 2 debris removal progress per parcel'']'
+  history_retained_upstream: unknown
+  value_for_prediction: medium to high (expected) — the opt-in counterpart to the Tetra Tech opt-out tracker, likely with per-parcel debris milestone dates
+  confidence: unverified
+  access_notes: a .mil host; check its terms before automated collection
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#usace_debris_parcels_public
+- id: county_parcels_with_dins_data
+  name: 2025 Parcels with DINS data (CAL FIRE damage assessment joined to county parcels)
+  agency: LA County (consumed by the City of LA recovery dashboard)
+  jurisdiction: county (referenced by the City of LA public dashboard)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/2025_Parcels_with_DINS_data/FeatureServer/5
+  access_method: arcgis_rest
+  lookup_keys:
+  - apn
+  - ain
+  - address
+  one_row_per: '[''per-structure CAL FIRE DINS damage assessment joined to parcels'', ''plus county debris removal status'']'
+  history_retained_upstream: no — DINS is a one-time post-fire assessment, though a REVISED flag exists on the city extract
+  value_for_prediction: medium — damage severity is already available via the city parcel layer; the county version matters mainly as a cross-check and for parcels the city layer leaves null (7,693 of 12,188).
+  confidence: partially_verified
+  access_notes: county AGOL org, public
+  usage:
+  - snapshot
+  researched_in: data/research/source-map/city.yaml#county_parcels_with_dins_data
+  snapshot:
+    enabled: true
+    where: Fire_Name='Palisades'
+  usage_notes: Parcel universe with last sale date, recording date and assessed values for every parcel in the fire area.
+- id: ladwp_dnd_system_zones
+  name: LADWP Do Not Drink (DND) Water System Elevation Zones
+  agency: LADWP
+  jurisdiction: city
+  url: https://services2.arcgis.com/v0bIBBLIiGigCimX/arcgis/rest/services/DND_System_Zones/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry only — ZONE polygon
+  - NOT per-address
+  one_row_per: '[''water system pressure/elevation zone with a Do-Not-Drink advisory phase and status'']'
+  history_retained_upstream: no — current phase/status per zone, overwritten
+  value_for_prediction: low — zone-level, and the advisory is historical. Useful only as a 2025 time-varying neighbourhood covariate.
+  confidence: partially_verified
+  access_notes: no auth. This is the only LADWP-owned queryable service reached in this pass.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#ladwp_dnd_system_zones
+- id: agol_dwp_fire_hydrants_palisades
+  name: DWP Fire Hydrants (Palisades Recovery Area import)
+  agency: LADWP (published via LAHub)
+  jurisdiction: city
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/DWP_Fire_Hydrants_Import_Palisades_Recovery_Area/FeatureServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry / nearest hydrant to a parcel
+  one_row_per: '[''fire hydrant locations and attributes in the recovery area'']'
+  history_retained_upstream: unknown, presumed overwrite
+  value_for_prediction: low to medium — a static site covariate (distance to hydrant) rather than a progress signal, but it is a real LAFD plan-check gate for hillside lots.
+  confidence: partially_verified
+  access_notes: no auth
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#agol_dwp_fire_hydrants_palisades
+- id: agol_palisades_boundary_layers
+  name: Palisades geography reference layers (perimeter, neighbourhood, community areas, community plan areas)
+  agency: City of Los Angeles (LAHub) and partners
+  jurisdiction: city
+  url: https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Palisades_Neighborhood/FeatureServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  one_row_per: '[''boundary polygons for spatial filtering and neighbourhood grouping'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low on its own, but required infrastructure — use the perimeter to define the cohort and the neighbourhood/community areas as grouping levels.
+  confidence: partially_verified
+  access_notes: no auth
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#agol_palisades_boundary_layers
+- id: boe_apermits_public_portal
+  name: BOE A-Permit public report portal (engpermits.lacity.org)
+  agency: Bureau of Engineering
+  jurisdiction: city
+  url: https://engpermits.lacity.org/apermits/public/Home/NLAOptions?ref_no=125750
+  access_method: html_portal
+  lookup_keys:
+  - BOE reference number (ref_no)
+  - NOT the permit number
+  one_row_per: '[''per-permit right-of-way permit detail report — the human-facing counterpart of the BOE_Permits layer'']'
+  history_retained_upstream: unknown (blocked)
+  value_for_prediction: medium — would add inspection sign-off detail per right-of-way permit, but the ArcGIS layer already carries the permit, dates, status and scope, so the marginal value does not justify
+    fighting a WAF.
+  confidence: verified
+  access_notes: BLOCKED. Akamai fronts this host and refuses non-browser clients outright. Per the rules of this exercise no evasion was attempted. The lawful routes forward are (a) use the BOE_Permits
+    ArcGIS layer, which carries the same permit data and is unblocked, or (b) a public records request, or (c) ask BOE for an API.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#boe_apermits_public_portal
+- id: socrata_catalog_api
+  name: Socrata discovery/catalog API for data.lacity.org
+  agency: City of Los Angeles (Socrata/Tyler platform)
+  jurisdiction: city
+  url: https://api.us.socrata.com/api/catalog/v1?domains=data.lacity.org&q=<term>
+  access_method: socrata
+  lookup_keys:
+  - n/a — dataset discovery
+  one_row_per: '[''dataset catalogue entries with id'', ''name'', ''category'', ''updatedAt'', ''type'']'
+  history_retained_upstream: n/a
+  value_for_prediction: n/a (discovery infrastructure) — but recording the negative result saves the next person a wasted day looking for a Palisades dataset on Socrata.
+  confidence: verified
+  access_notes: data.lacity.org/robots.txt — Crawl-delay 1; disallows only /browse?* with query parameters (category, federation_filter, limitTo, q, sortBy, tags, view_type); /resource/ and /api/views/
+    are not disallowed. Sitemap published on S3.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_catalog_api
+- id: arcgis_org_search_api
+  name: ArcGIS Online sharing/search API, City of LA org (orgid 7nsPwEMP38bSkCjy)
+  agency: City of Los Angeles (LAHub AGOL org)
+  jurisdiction: city
+  url: https://www.arcgis.com/sharing/rest/search?q=orgid:7nsPwEMP38bSkCjy AND palisades&num=60&f=json
+  access_method: arcgis_rest
+  lookup_keys:
+  - n/a — item discovery
+  one_row_per: '[''AGOL item records — Feature Service'', ''Map Service'', ''Dashboard'', ''Web Map'', ''Web Experience'', ''StoryMap'', ''Hub Site'']'
+  history_retained_upstream: n/a
+  value_for_prediction: n/a (discovery infrastructure) — but this is how two of the top-ranked new sources in this map were found, so it belongs in the project's refresh routine as a scheduled re-enumeration
+    to catch newly published layers.
+  confidence: verified
+  access_notes: 'anonymous, no token. The `orgid:` filter is the trick - it scopes the whole public AGOL index to the City of LA. Also usable with type: >- and modified: filters.'
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#arcgis_org_search_api
+- id: geohub_lacity
+  name: GeoHub (geohub.lacity.org) — the city's ArcGIS Hub open-geodata portal
+  agency: City of Los Angeles
+  jurisdiction: city
+  url: https://geohub.lacity.org
+  access_method: html_portal
+  lookup_keys:
+  - n/a — dataset discovery
+  one_row_per: '[''ArcGIS Hub catalogue of city geodata'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low directly (it is a front end for services already enumerated), but respect the Crawl-delay 60 if you ever do scrape it.
+  confidence: partially_verified
+  access_notes: 'geohub.lacity.org/robots.txt: "User-agent: * / Crawl-delay: 60" and Disallow /sites/ /admin/ /sessions/ /groups/ /people/ /workspace/. Dataset pages are NOT disallowed, but the 60-second
+    crawl delay is a strong signal to use the REST/ArcGIS APIs rather than scraping Hub pages.'
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#geohub_lacity
+- id: socrata_boe_permit_information
+  name: Bureau of Engineering Permit Information (citywide, all BOE permit classes)
+  agency: Bureau of Engineering
+  jurisdiction: city
+  url: https://data.lacity.org/resource/j7mw-thyc.json
+  access_method: socrata
+  lookup_keys:
+  - permit number
+  - BOE reference number
+  - address (free text only)
+  one_row_per: '[''every class of public right-of-way permit the city issues, with issue date and a per-permit document link'']'
+  history_retained_upstream: append-only by permit issuance - 640,694 rows reaching back to at least 2015, one row per permit with its issue date. There is no status column, so you learn th
+  value_for_prediction: high - it is citywide, refreshed intraday, reaches back a decade for a pre-fire baseline, and covers the sewer and right-of-way clearances that gate occupancy. The address-only join
+    is the one real cost.
+  confidence: verified
+  access_notes: 'as socrata_building_safety_inspections - data.lacity.org/robots.txt Crawl-delay 1, /resource/ not disallowed, no app token needed for modest volumes. 640k rows: filter server-side. This
+    dataset is the lawful, unblocked route to the data behind the Akamai-protected engpermits.lacity.org portal.'
+  usage:
+  - snapshot
+  - trajectory
+  usage_notes: Sewer permits and sewer facility charge certificates matched to lots by street address. No parcel number.
+  snapshot:
+    enabled: true
+    where: permitissuedate >= '2025-01-07T00:00:00'
+  researched_in: data/research/source-map/city.yaml#socrata_boe_permit_information
+- id: socrata_myla311_service_requests_yearly
+  name: MyLA311 Service Request Data (one dataset per calendar year)
+  agency: City of Los Angeles — Information Technology Agency / MyLA311
+  jurisdiction: city
+  url: https://data.lacity.org/resource/h73f-gn57.json
+  access_method: socrata
+  lookup_keys:
+  - address
+  - service request number
+  - zip
+  - lat/lon
+  one_row_per: '[''311 service request with full address'', ''type'', ''status and open/close dates'']'
+  history_retained_upstream: yes - createddate, updateddate, servicedate and closeddate per request, partitioned by year, so history is retained but you must union across datasets
+  value_for_prediction: low - nuisance and context only, and it is missing the current year
+  confidence: verified
+  access_notes: as socrata_building_safety_inspections. Eleven separate datasets means eleven extractions if you want the full history; filter each by zipcode='90272' server-side.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_myla311_service_requests_yearly
+- id: socrata_negative_results
+  name: 'Negative results: what is NOT on data.lacity.org (recorded to save re-searching)'
+  agency: City of Los Angeles
+  jurisdiction: city
+  url: https://api.us.socrata.com/api/catalog/v1?domains=data.lacity.org
+  access_method: other
+  lookup_keys:
+  - n/a
+  one_row_per: '["confirmed absences in the city''s Socrata catalogue"]'
+  history_retained_upstream: n/a
+  value_for_prediction: n/a — negative results, recorded so the team does not spend a day looking for a Palisades dataset or a soils report dataset that does not exist
+  confidence: verified
+  access_notes: data.lacity.org/robots.txt Crawl-delay 1; the catalog API is on api.us.socrata.com and was not rate-limited across ~17 sequential queries spaced 2s apart
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#socrata_negative_results
+- id: lacity_wildfires_hub_site
+  name: LA City Wildfires (ArcGIS Hub site)
+  agency: City of Los Angeles (LAHub)
+  jurisdiction: city
+  url: https://lacitywildfires-lahub.hub.arcgis.com
+  access_method: html_portal
+  lookup_keys:
+  - n/a — a front end
+  - not a data source
+  one_row_per: '["curated landing page for the city''s wildfire maps", ''dashboards and layers'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low — it is a human landing page. Recorded so nobody builds a scraper for it.
+  confidence: verified
+  access_notes: 'robots.txt sets Crawl-delay 60 and disallows /sites/ /admin/ /sessions/ /groups/ /people/ /workspace/. Rendering this page would need a headless browser for no benefit: use the arcgis.com
+    sharing/search API (see arcgis_org_search_api) which returns the same item universe as structured JSON in one unauthenticated request.'
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lacity_wildfires_hub_site
+- id: lahub_public_way_reservations_boe_permits
+  name: Public_Way_Reservations MapServer - BOE Permits Points (live, layer 1) and Archived BOE Permits Points (layer 5), citywide
+  agency: Bureau of Engineering
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/Public_Way_Reservations/MapServer/1
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  - permit number
+  - BOE reference number
+  - address
+  one_row_per: '[''all BOE right-of-way permits citywide as geocoded points'', ''live and archived'']'
+  history_retained_upstream: yes, through the live/archived pair; no per-row update stamp, so snapshot to recover status-change dates
+  value_for_prediction: 'high - the best BOE source found: geocoded, live, citywide, with archived history. It probably supersedes both the 1,434-row Palisades extract and the address-only Socrata dataset
+    for collection; compare row counts in the same bbox before choosing.'
+  confidence: verified
+  access_notes: no auth. PII - ContactName/ContactPhone/ContactEmail are often the homeowner on S and A permits; leave them out of outFields by default.
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lahub_public_way_reservations_boe_permits
+- id: lahub_sewer_information_wyes_laterals
+  name: Sewer_Information MapServer - Wyes (3), Wye Connectors (2), Sewer Laterals (6), Sewer Permit Image (8)
+  agency: Bureau of Engineering / LA Sanitation
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/Sewer_Information/MapServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  - address (layer 8)
+  one_row_per: '[''as-built sewer house connection (wye) and lateral records per parcel; scanned sewer permit card images'']'
+  history_retained_upstream: static as-built inventory
+  value_for_prediction: medium - a static covariate (existing lateral, material, depth) for the sewer-connection step, not a progress signal; the scanned images do not cover 90272
+  confidence: verified
+  access_notes: no auth; maxRecordCount 1000 on these layers, so page
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#lahub_sewer_information_wyes_laterals
+- id: boe_engpermits_and_apps_hosts
+  name: BOE public permit system (engpermits.lacity.org) and apps.engineering.lacity.gov
+  agency: Bureau of Engineering
+  jurisdiction: city
+  url: https://engpermits.lacity.org/bpermits/
+  access_method: html_portal
+  lookup_keys:
+  - ref_no
+  one_row_per: '[''official public A/B/E/S permit search and reports; other BOE web apps'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low as a collection target (blocked; the same data is reachable through ArcGIS and Socrata)
+  confidence: verified
+  access_notes: BLOCKED by Akamai for automated clients; use the lahub BOE layers or the Socrata BOE dataset instead
+  usage:
+  - none
+  researched_in: data/research/source-map/city.yaml#boe_engpermits_and_apps_hosts
+- id: lac_epicla_energov_api
+  name: EPIC-LA / Tyler EnerGov Self Service public REST API (permit detail, plan-review submittals, item reviews)
+  agency: LA County Public Works (Tyler Technologies EnerGov CSS, tenant "LosangelescountyCSSprod", version 2025.5.1.24)
+  jurisdiction: Unincorporated LA County
+  url: https://losangelescountyca-energovweb.tylerhost.net/apps/selfservice/api
+  access_method: html_portal
+  lookup_keys:
+  - EnerGov entity GUID from CSSLink
+  - SubmittalId
+  - ItemReviewId
+  - ModuleId (1=Permit)
+  one_row_per: '[''permit detail'', ''addresses'', ''parcels'', ''contacts'', ''attachments metadata'', ''custom fields'', ''holds'', ''e-review projects'', ''plan-review submittals'', ''per-discipline
+    item reviews'', ''corrections'', ''re'
+  history_retained_upstream: full per-case review history including every resubmittal VersionNumber
+  value_for_prediction: high - plan-review submittal cycles with VersionNumber, due date and completion date are the single best explanatory variable for permit duration; the dated attachment list is a
+    free event stream of plan submissions and revisions; and the custom fields give a per-permit regulatory constraint vector (coastal zone, fire hazard severity, flood zone, waterworks district, fire LDU
+    office) that is not p
+  confidence: verified
+  access_notes: 'tylerhost.net serves no robots.txt. AWS ALB, no WAF observed, no rate limiting hit at ~1 req/s. Requires the two tenant headers (tenantId: 1, tenantName: LosangelescountyCSSprod) - these
+    are public configuration values the portal itself sends, not credentials. Permit detail includes applicant/owner names, phones and emails, and reviewer names/emails: collect only the fields you need
+    and strip pers'
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_epicla_energov_api
+- id: lac_epicla_portal_entry
+  name: EPIC-LA public portal (human entry point and per-case deep links)
+  agency: LA County Public Works / Regional Planning / Fire / Public Health (shared permitting system)
+  jurisdiction: Unincorporated LA County
+  url: https://epicla.lacounty.gov/energov_prod/SelfService/#/home
+  access_method: html_portal
+  lookup_keys:
+  - case number
+  - address
+  - APN via the UI; per-case GUID in the URL hash
+  one_row_per: '[''permits'', ''plans'', ''inspections (summary)'', ''projects'', ''code cases'']'
+  history_retained_upstream: full
+  value_for_prediction: medium - the portal itself adds nothing over the API, but it is the citable human-readable record page per case.
+  confidence: verified
+  access_notes: Public portal for human navigation and per-case links.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_epicla_portal_entry
+- id: lac_rebuild_permits_issued
+  name: Rebuild Permits Issued / In Construction / Construction Completed (three filtered views)
+  agency: LA County Public Works
+  jurisdiction: Unincorporated LA County (Eaton + Palisades)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Rebuild_Permits_Issued/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - MAIN_AIN
+  - MAIN_ADDRESS
+  - CASENUMBER
+  - CSSLink
+  one_row_per: '["filtered EPIC-LA case views used by the County''s public dashboards"]'
+  history_retained_upstream: current-state views only
+  value_for_prediction: medium - redundant with the full case-history layer, but the three counts are a cheap daily progress signal and confirm the County's own stage definitions.
+  confidence: verified
+  access_notes: Open. These are the layers behind the ArcGIS "Rebuilding Progress Dashboard" (item eacf9c0c85494d6aa2ff915387eb1885) and "Permitting Progress Dashboard" (636a9eeb40fa453e96755bf7b0148ea4)
+    via web maps 227d9f19cb2c485f845d3b41e66a61b6 / d00aa7b88bc44df1aae81f1a1c3702cd.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_rebuild_permits_issued
+- id: lac_recovery_powerbi_rebuilding
+  name: 2025 Fire Rebuilding Dashboard (Power BI Gov) - permit turnaround metrics
+  agency: LA County Public Works, published on recovery.lacounty.gov
+  jurisdiction: Unincorporated LA County (by "Fire Area")
+  url: https://recovery.lacounty.gov/rebuilding/permitting-progress-dashboard/
+  access_method: dashboard_backend
+  lookup_keys:
+  - Fire_Area
+  - Calendar date
+  - Category/Category_Type
+  - Stage
+  one_row_per: '[''aggregate permit-pipeline measures'', ''not per-parcel'']'
+  history_retained_upstream: the model has a Calendar table, so time series by date are queryable
+  value_for_prediction: high - "Days to Permit Issuance" split into "Time w/ County Review" vs "Time w/ Applicant" is exactly the decomposition a timeline model needs, and it is only published here.
+  confidence: partially_verified
+  access_notes: Public "publish to web"-style embed; no auth, no robots rule on the API host. Underlying SQL view name is pw_vw_fdr_wildfire_test (LA County DPW).
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_recovery_powerbi_rebuilding
+- id: lac_arcgis_rebuilding_dashboards
+  name: ArcGIS "Rebuilding Progress" / "Permitting Progress" / "Palisades-Eaton Parcel Status" dashboards
+  agency: LA County Public Works
+  jurisdiction: Unincorporated LA County (Eaton + Palisades)
+  url: https://lacounty.maps.arcgis.com/apps/instant/portfolio/index.html?appid=b53bc2994933497ba2b2f04ceb67999d
+  access_method: dashboard_backend
+  lookup_keys: n/a (map/dashboard; data via the feature services it references)
+  one_row_per: '[''dashboards and web maps over the Rebuild_Permits_* and Parcels_Debris_Removal_Public layers'']'
+  history_retained_upstream: ''
+  value_for_prediction: low on its own - its value is as a map from dashboard to authoritative service.
+  confidence: verified
+  access_notes: Open ArcGIS Online items; the /data?f=json route is the reliable way to enumerate the backing services of any County dashboard.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_arcgis_rebuilding_dashboards
+- id: lac_dpw_recovery_gis_catalog
+  name: '"Mapping Recovery & Rebuild Resources" catalog (MoreResources_List_v2) - the County''s own index of rebuild data tools'
+  agency: LA County Public Works GIS
+  jurisdiction: LA County
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/MoreResources_List_v2/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - FID
+  - Name
+  - Keywords
+  one_row_per: '[''catalog of recovery/rebuild GIS apps'', ''dashboards'', ''viewers and documents with owning department'']'
+  history_retained_upstream: ''
+  value_for_prediction: medium - no per-home data itself, but it is the authoritative discovery index and it surfaced several sources not findable by keyword search.
+  confidence: verified
+  access_notes: Open. This table is the fastest way to stay current with what the County publishes; re-read it periodically.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_dpw_recovery_gis_catalog
+- id: lac_dpw_building_permit_viewer
+  name: LA County DPW Building Permit Viewer (bpv_wf5)
+  agency: LA County Public Works
+  jurisdiction: Unincorporated LA County
+  url: https://apps.gis.lacounty.gov/dpw/m/?viewer=bpv_wf5
+  access_method: html_portal
+  lookup_keys:
+  - address
+  - APN (via UI)
+  one_row_per: '[''issued building permits for unincorporated areas'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low - likely redundant with lac_epicla_case_history_arcgis.
+  confidence: unverified
+  access_notes: Imperva Incapsula JS challenge on apps.gis.lacounty.gov. Did not attempt to solve it.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_dpw_building_permit_viewer
+- id: lac_phase123_impacted_properties
+  name: Phase 1 / Phase 2 / Phase 3 Impacted Properties - Palisades Fire (hazard-clearance phase tracking)
+  agency: LA County Public Works
+  jurisdiction: Palisades burn area parcels
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Phase_1_Impacted_Properties_Palisades_Fire/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - AIN
+  - GLOBALID
+  one_row_per: '[''per-parcel phase status for the debris/hazard removal phases'']'
+  history_retained_upstream: final status only
+  value_for_prediction: medium - flags the parcels whose clearance stalled on access, which is a known cause of long Palisades delays.
+  confidence: partially_verified
+  access_notes: Open. Did not enumerate the full status domain (one value observed).
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_phase123_impacted_properties
+- id: lac_cams_geocoder
+  name: LA County CAMS_Locator geocoder (address -> AIN)
+  agency: LA County Internal Services Department (eGIS)
+  jurisdiction: LA County (and a Nationwide variant)
+  url: https://geocode.gis.lacounty.gov/geocode/rest/services/CAMS_Locator/GeocodeServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - SingleLine address string
+  one_row_per: '[''authoritative County address points with parcel identifier'']'
+  history_retained_upstream: ''
+  value_for_prediction: medium - not a rebuild record, but it is the free, authoritative address->AIN key that every other join in this file depends on.
+  confidence: verified
+  access_notes: Open, no token. Rate limits not tested beyond a single request.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_cams_geocoder
+- id: lac_sewer_approved_project
+  name: Sewer Approved Project view (sewer area study approvals)
+  agency: LA County Public Works
+  jurisdiction: Unincorporated LA County (sample rows were outside the burn area)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Sewer_Approved_Project_view/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - AIN
+  - APN
+  - SitusFullAddress
+  - Plancase
+  - PC_number
+  one_row_per: '[''sewer/sanitary approval per project with an approval date and plan case number'']'
+  history_retained_upstream: yes (approval dates retained)
+  value_for_prediction: low - too few rows and wrong geography, but it shows the Plancase/PC_number key that links utility clearances to EPIC-LA cases.
+  confidence: verified
+  access_notes: Open but thin. Most Palisades-side parcels are on septic (OWTS), handled by Public Health, not sewer.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_sewer_approved_project
+- id: lac_ldu_permit_view
+  name: LACoFD Land Development Unit (LDU) Permit view
+  agency: LA County Fire Department, Fire Prevention / Land Development Unit
+  jurisdiction: LACoFD jurisdiction (unincorporated + contract cities incl. Malibu)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LDU_Permit_VIEW/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - AIN
+  - UNIT_NO
+  - P_Num
+  one_row_per: '[''Fire Department land development permits (fuel modification'', ''access'', ''water supply clearances)'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low as published; would be high if populated - worth re-checking periodically.
+  confidence: verified
+  access_notes: 'Open but empty. Related published layers: LACoFD_Fire_Hazard_Severity_Zones_LRA / _SRA, FirePrev_LDU_districts_offices, DSpace_FHSZ_SRA_2024_Inspections.'
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_ldu_permit_view
+- id: lac_ardi_fire_tracker_sources
+  name: ARDI Fire Impact Tracker - DataSources_Methodology table (LA County's own provenance catalog)
+  agency: LA County Anti-Racism, Diversity and Inclusion initiative / ISD
+  jurisdiction: LA County
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/ARDI_Fire_Impact_Tracker_Data_Sources_Table/FeatureServer/77
+  access_method: arcgis_rest
+  lookup_keys:
+  - Layer
+  - Tab
+  - Data_Source_s_
+  one_row_per: '[''53-row catalogue naming the upstream source'', ''year'', "update frequency and item link for every layer in the County''s fire-impact tracker"]'
+  history_retained_upstream: ''
+  value_for_prediction: medium - meta, but it is the shortest path from a County map to the agency that actually owns the record.
+  confidence: verified
+  access_notes: Open. Read this table first whenever re-auditing County sources.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_ardi_fire_tracker_sources
+- id: lac_assessor_home_sales_summary
+  name: Recent Home Sales Summary by Evacuation Zones (Assessor sales since 2025-01-07)
+  agency: LA County Assessor, published by ISD
+  jurisdiction: LA County evacuation zones (Palisades, Eaton, Hurst, Kenneth, Sunset ...)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Assessor_Home_Sales_Summary/FeatureServer/6
+  access_method: arcgis_rest
+  lookup_keys:
+  - zoneId
+  - city_zone_sequence
+  - incident_name
+  one_row_per: '[''aggregate counts of parcels sold since 2025-01-07'', ''by evacuation zone'']'
+  history_retained_upstream: cumulative since 2025-01-07, not a time series
+  value_for_prediction: medium - good zone-level churn signal; too coarse for per-home prediction on its own.
+  confidence: verified
+  access_notes: Open. Per-parcel sales are only available via 2025_Parcels_with_DINS_data (LastSaleDate/LastSaleAmount/RecDocNo) or the Assessor portal.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_assessor_home_sales_summary
+- id: lac_claims_and_losses_cdi_extract
+  name: Claims_and_Losses - California Dept of Insurance wildfire claims extract (by fire)
+  agency: LA County ISD republishing California Department of Insurance data (extract dated 2025-09-12)
+  jurisdiction: Palisades and Eaton fires (fire-level, not ZIP)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Claims_and_Losses/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - Fire_Name
+  - Claim_Type
+  - Incident
+  one_row_per: '[''aggregate insurance claim counts and amounts paid by fire and claim type'']'
+  history_retained_upstream: single extract
+  value_for_prediction: low for per-home prediction (aggregate), medium as a calibration denominator for insurance-driven delay.
+  confidence: verified
+  access_notes: Open. This is the only machine-readable CDI wildfire-claims figure found; CDI's own releases are PDF/press-release form.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_claims_and_losses_cdi_extract
+- id: lac_fema_ihp_by_zip
+  name: FEMA Approved IHP Amount by ZIP code (County republication)
+  agency: LA County ISD republishing FEMA Individuals and Households Program data
+  jurisdiction: LA County ZIP codes (includes 90272, 90265)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/FEMA_Approved_IHP_Amount/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - ZIPCODE
+  - Incident
+  one_row_per: '[''sum of approved FEMA IHP assistance by ZIP'', ''split renter vs owner'']'
+  history_retained_upstream: snapshot
+  value_for_prediction: low - ZIP-level aggregate, already derivable from OpenFEMA.
+  confidence: verified
+  access_notes: Open. Prefer OpenFEMA directly for freshness and finer fields.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_fema_ihp_by_zip
+- id: lac_lariac_postfire_imagery_calendar
+  name: LA County post-fire aerial imagery series (LARIAC / EagleView) - monthly dated captures over the Palisades burn area
+  agency: LA County Internal Services Department (lacounty_isd) / LARIAC consortium, imagery by EagleView-Pictometry
+  jurisdiction: Palisades + Eaton burn areas
+  url: https://www.arcgis.com/sharing/rest/search?q=owner%3A%22lacounty_isd%22%20AND%20(Palisades%20OR%20LARIAC%20OR%20Aerial)&f=json&num=50
+  access_method: imagery
+  lookup_keys:
+  - capture month from the item title
+  - WMTS tile x/y/z
+  one_row_per: '[''orthoimagery WMTS services'', ''dated by capture month'']'
+  history_retained_upstream: yes - each capture is a separate persistent service
+  value_for_prediction: high (as a calendar + footprint baseline) / unusable (as pixels) - tells you exactly which months have sub-foot imagery, so you know when to expect County damage/progress updates,
+    and the 2020 footprints give the pre-fire building baseline for change detection.
+  confidence: verified
+  access_notes: Imagery pixels are licensed EagleView content requiring a token - do not attempt to access. The CAPTURE CALENDAR is public and valuable on its own, and the LARIAC-derived building footprints
+    and contours are openly served.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_lariac_postfire_imagery_calendar
+- id: lac_arcgis_org_inventory
+  name: LA County ArcGIS Online organisation and server inventory (how to enumerate everything)
+  agency: County of Los Angeles (single AGOL org)
+  jurisdiction: LA County
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services?f=json
+  access_method: arcgis_rest
+  lookup_keys:
+  - service name
+  - owner username
+  - AGOL item id
+  one_row_per: '[''service directory'']'
+  history_retained_upstream: n/a
+  value_for_prediction: medium - meta, but this is the reproducible recipe for the "enumerate every County layer" requirement.
+  confidence: verified
+  access_notes: Open, no robots restriction. The /sharing/rest/search API and hub.arcgis.com/api/v3/datasets are the two best discovery entry points; re-run them to catch new layers.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_arcgis_org_inventory
+- id: comm_shovels_la_recovery
+  name: Shovels, Inc "LA County Wildfire Recovery" - per-address demolition and new-construction permit tracker (CC BY 4.0)
+  agency: Shovels, Inc (commercial permit-data aggregator), published free on ArcGIS Online
+  jurisdiction: Pacific Palisades (90272, City of LA), Malibu, unincorporated LA County, Altadena, Pasadena
+  url: https://services5.arcgis.com/ygiShlCiglrHaijs/arcgis/rest/services/LA_County_Wildfire_Recovery/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - ADDRESS + CITY + ZIPCODE
+  - ADDRESS_ID (Shovels internal id)
+  - geometry
+  one_row_per: '[''per-address recovery stage derived from demolition and new-construction permits'']'
+  history_retained_upstream: FIRST_ACTIVITY_DATE and LATEST_ACTIVITY_DATE bound each address's permit activity window
+  value_for_prediction: high - the only free per-address source that spans the City of LA, County and Malibu parts of the burn area with dated demolition and new-construction events plus job value.
+  confidence: verified
+  access_notes: Openly licensed CC BY 4.0 - attribution required. Upstream is Shovels' own aggregation of municipal permit feeds (so for unincorporated parcels it ultimately derives from EPIC-LA, and for
+    90272 from LADBS - which means it is a free way to get the City-of-LA side of the Palisades without touching LADBS). Its stage labels are Shovels' own classification, not an agency status, so treat
+    as a derived l
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#comm_shovels_la_recovery
+- id: comm_dartmouth_rebuild_analysis
+  name: Dartmouth "Palisades Rebuilding Analysis" derived layers (hot-spot and regression surfaces)
+  agency: Academic
+  jurisdiction: Palisades burn area
+  url: https://services1.arcgis.com/ajkPMiuiqxF9xEgP/arcgis/rest/services/HotSpot_Permits_Isuued_1320Band/FeatureServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  one_row_per: '[''derived spatial-statistics layers over permit issuance and rebuild rates'']'
+  history_retained_upstream: ''
+  value_for_prediction: low - useful as a published comparison/benchmark for a rebuild-rate model, not as input data.
+  confidence: partially_verified
+  access_notes: Open; no licence text reviewed. Derived products, not primary records.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#comm_dartmouth_rebuild_analysis
+- id: lac_oak_tree_permits
+  name: Oak Tree Permits (EPIC-LA plan-module mirror, Regional Planning)
+  agency: LA County Regional Planning via EPIC-LA
+  jurisdiction: Unincorporated LA County incl. Santa Monica Mountains / Topanga
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Oak_Tree_Permits/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - MAIN_AIN
+  - MAIN_ADDRESS
+  - CASENUMBER
+  - CSSLink ("plan/<guid>")
+  one_row_per: '[''oak tree permits - discretionary and ministerial - as EPIC-LA plan cases'']'
+  history_retained_upstream: yes - 1,961 cases back to at least 2016
+  value_for_prediction: medium - identifies lots carrying a discretionary tree-permit dependency, a known Topanga/SMM delay driver, and proves the plan-module route into the EnerGov API.
+  confidence: verified
+  access_notes: Open. DESCRIPTION is free text.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_oak_tree_permits
+- id: lac_2025_wildfire_summary_table
+  name: 2025 WildFire Summary Table (incident-level parcel/building damage counts)
+  agency: LA County Public Works
+  jurisdiction: All January 2025 LA County fires incl. Palisades
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/2025_WildFire_Summary_Table_view/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - Incident_Name
+  - DINS_Max_Damage
+  one_row_per: '[''aggregate parcel / DINS / building counts by incident and damage class'']'
+  history_retained_upstream: ''
+  value_for_prediction: low - a fixed denominator, useful for sanity-checking coverage.
+  confidence: verified
+  access_notes: Open.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_2025_wildfire_summary_table
+- id: lac_debris_basins_rebuild
+  name: Debris Basins for January 2025 Rebuild and Recovery
+  agency: LA County Flood Control District / Public Works
+  jurisdiction: January 2025 fire areas (sampled rows are Eaton/front-range basins)
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Debris_Basins_for_January_2025_Rebuild_and_Recovery/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - NAME
+  - NUM
+  - FAC_NUM
+  - UPSTRM_CYN
+  one_row_per: '[''debris basin facilities with fill state and cleanout/enlargement programme'']'
+  history_retained_upstream: ''
+  value_for_prediction: low for per-home timing; medium as a neighbourhood-level winter-access covariate in canyon areas.
+  confidence: verified
+  access_notes: Open.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_debris_basins_rebuild
+- id: lac_dcba_rent_registry_fire
+  name: DCBA Rent Registry - Eaton/Palisades Fire (registered rental units in the burn area)
+  agency: LA County Department of Consumer and Business Affairs
+  jurisdiction: Unincorporated LA County rent-regulated units intersecting the fire perimeters
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/DCBARentRegistryEatonPalisadesFire/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - USER_APN
+  - Match_addr
+  - USER_Full_Address
+  - ZIP
+  one_row_per: '[''rent-registry units geocoded against the FIRIS heat perimeter'']'
+  history_retained_upstream: snapshot
+  value_for_prediction: low for single-family timelines; medium for multi-unit parcels where regulation type changes rebuild economics.
+  confidence: verified
+  access_notes: Open. Confirms the County geocodes with CAMS_POINTS and uses FIRIS heat perimeters as the fire-extent source.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_dcba_rent_registry_fire
+- id: pasadena_windstorm_wildfire_cases
+  name: City of Pasadena "Wind Storm and Wildfire Cases" experience (Eaton control group, incl. a Rebuild Permit Status page)
+  agency: City of Pasadena GIS (AGOL owner CityOfPasadenaCAGIS, org services2.arcgis.com/zNjnZafDYCAJAbN0)
+  jurisdiction: City of Pasadena (Eaton Fire) - NOT Palisades
+  url: https://experience.arcgis.com/experience/d4c4617a88204a869a37404d1496cfbd/page/Rebuild-Permit-Status
+  access_method: dashboard_backend
+  lookup_keys:
+  - address
+  - parcel (via Pasadena Addresses and the LA County CAMS Locator)
+  one_row_per: '[''wind storm and wildfire case records, property photos, debris removal status, rebuild permit status, red-tagged parcels with no activity'']'
+  history_retained_upstream: unknown
+  value_for_prediction: medium - not Palisades, but it is the best available control-group and it demonstrates two record types (red-tagged-with-no-activity, dated property photos) worth requesting for
+    the Palisades.
+  confidence: partially_verified
+  access_notes: Open ArcGIS Online. Out of the Palisades burn area, so include only as an Eaton control group and as a template to ask Malibu / LA County for.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#pasadena_windstorm_wildfire_cases
+- id: lac_palisades_3d_buildings
+  name: Palisades 3D Buildings (LOD2 mesh) - per-building height keyed to APN with damage and safety tag
+  agency: LA County Public Works
+  jurisdiction: Palisades burn area (extent -118.686 to -118.499 lon, 34.031 to 34.128 lat - covers 90272 and the Malibu/Sunset Mesa edg
+  url: https://tiles.arcgis.com/tiles/RmCCgQtiZLDCtblq/arcgis/rest/services/Palisades_3D_Buildings/SceneServer/layers/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - AIN
+  - APN
+  - BLD_ID
+  - SITUSFULLADDRESS
+  - SITUSZIP
+  one_row_per: '[''LOD2 3D building objects with measured height, damage class and building-and-safety tag'']'
+  history_retained_upstream: no version history exposed; snapshot HEIGHT per refresh to build a progress series
+  value_for_prediction: high - a per-APN measured building HEIGHT is the closest thing to an objective construction-progress metric that LA County publishes openly, and it already carries DAMAGE and BSD_TAG
+    on the same row.
+  confidence: verified
+  access_notes: Open on tiles.arcgis.com, no token. I3S mesh - read with an I3S-capable client or pull attributes via the node/attribute endpoints. Derived from LARIAC/EagleView imagery, but the derived
+    product itself is openly served (unlike the source imagery).
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_palisades_3d_buildings
+- id: lac_palisades_3d_scenes_and_timeslider
+  name: Palisades 3D web scenes and debris-removal time-slider apps (County's own imagery capture calendar, confirmed)
+  agency: LA County Public Works
+  jurisdiction: Palisades and Altadena burn areas
+  url: https://lacounty.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=a313d5ef3ec247e58c98b53d30a2b290
+  access_method: dashboard_backend
+  lookup_keys:
+  - address or parcel via the LA County CAMS_Pro_Locator geocoder embedded in the app
+  one_row_per: '[''3D web scenes combining dated post-fire imagery, LOD2 buildings, EPIC-LA rebuild stages and parcel debris status'']'
+  history_retained_upstream: yes in effect - each scene pins a specific imagery capture, so the scene list IS the capture calendar
+  value_for_prediction: medium - no new per-home records, but it pins the County's exact stage taxonomy and imagery capture calendar, which is what you need to align a progress model to what the County
+    can actually see.
+  confidence: verified
+  access_notes: Open ArcGIS Online items. The imagery sub-layers are WebTiledLayer entries pointing at the licensed EagleView/Pictometry endpoints, so the imagery itself stays gated - only the calendar
+    and the vector/3D layers are usable.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_palisades_3d_scenes_and_timeslider
+- id: lac_near_space_labs_imagery_map
+  name: Near Space Labs imagery over the burn area (referenced in a public LA County web map)
+  agency: Near Space Labs (commercial stratospheric-balloon imagery), map published by LA County Public Works
+  jurisdiction: LA County fire areas
+  url: https://www.arcgis.com/sharing/rest/content/items/280988488c8542ef80f734c7844ea234?f=json
+  access_method: imagery
+  lookup_keys:
+  - WebTiled {level}/{col}/{row}
+  one_row_per: '[''high-frequency aerial orthoimagery with a stated capture date'']'
+  history_retained_upstream: unknown
+  value_for_prediction: medium if licensed (very high revisit would make per-home progress detection practical); zero as a free source.
+  confidence: verified
+  access_notes: Commercial imagery; no anonymous tile access. An exposed API key in the public item is explicitly out of bounds for this project.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_near_space_labs_imagery_map
+- id: lac_parcels_palisades_debrisremoval
+  name: Palisades Parcels (with Debris Removal Information) - Palisades-only parcel debris layer
+  agency: LA County Public Works
+  jurisdiction: Palisades burn area
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Parcels_Palisades_DebrisRemoval/FeatureServer/44
+  access_method: arcgis_rest
+  lookup_keys:
+  - AIN
+  - APN
+  - situs address
+  one_row_per: '[''Palisades parcels with debris removal information'']'
+  history_retained_upstream: no - single snapshot
+  value_for_prediction: low - strictly fewer fields and eleven months staler than Parcels_Debris_Removal_Public.
+  confidence: verified
+  access_notes: Open. Confirmed redundant and stale - recorded so the project does not waste a collector on it.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_parcels_palisades_debrisremoval
+- id: lac_palisades_city_boundaries
+  name: Palisades City Boundaries - the three-way jurisdiction split for the burn area
+  agency: LA County Public Works / eGIS
+  jurisdiction: Palisades burn area
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Palisades_City_Boundaries/FeatureServer/48
+  access_method: arcgis_rest
+  lookup_keys:
+  - CITY_NAME
+  - ABBR
+  - geometry (point-in-polygon)
+  one_row_per: '[''jurisdiction polygons clipped to the Palisades area'']'
+  history_retained_upstream: ''
+  value_for_prediction: medium - not a rebuild record, but getting jurisdiction wrong silently loses or duplicates every downstream record for a parcel.
+  confidence: verified
+  access_notes: Open. Use this layer, not the postal city in the address, to decide which permitting source to query for a parcel.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_palisades_city_boundaries
+- id: lac_licensed_contractors_powerbi
+  name: LA County Licensed Contractors & Industry Professionals List (Power BI Gov, per-contractor rows with licence numbers)
+  agency: LA County (recovery.lacounty.gov), cross-referencing CSLB licences
+  jurisdiction: LA County fire recovery areas
+  url: https://recovery.lacounty.gov/rebuilding/licensed-contractors-and-industry-professionals-list/
+  access_method: dashboard_backend
+  lookup_keys:
+  - ContractorLicenceNumber
+  - ProfessionalLicenseNumber
+  - BusinessName
+  - ContractorLicenseType
+  one_row_per: '[''opt-in roster of licensed contractors and design professionals offering rebuild services'']'
+  history_retained_upstream: no - current roster only
+  value_for_prediction: medium - gives a licence-number bridge to CSLB for the subset of firms that opted in; combined with the EPIC-LA permit Contacts it supports a "builder experience" feature, which
+    is a known driver of rebuild duration.
+  confidence: partially_verified
+  access_notes: Public Power BI embed, no auth. Rows include business email and phone - business contact data; keep licence number and business name, drop the contact columns if republishing. Self-selected
+    roster, so it is NOT a census of contractors working in the burn area and must not be treated as one. The authoritative contractor-to-permit assignment is the Contacts[] array on each EPIC-LA permit
+    (see lac_ep
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_licensed_contractors_powerbi
+- id: lac_fire_impacted_parcels_sold_by_ct
+  name: Fire Impacted Parcels Sold by Census Tract (lot-sale rate, the clock-reset signal)
+  agency: LA County Assessor data published by ISD (ARDI Fire Impact Tracker)
+  jurisdiction: All January 2025 LA County fire areas incl. Palisades
+  url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Fire_Impacted_Parcels_Sold_by_CT/FeatureServer/123
+  access_method: arcgis_rest
+  lookup_keys:
+  - CT20 (2020 census tract)
+  - LABEL
+  - INCIDENT_NAME
+  one_row_per: '[''count and percentage of fire-impacted parcels sold, per census tract per incident'']'
+  history_retained_upstream: no - cumulative since the fire; snapshot to build a trend
+  value_for_prediction: medium - a clean tract-level covariate for the "lot sold, clock reset" effect, and cheap to collect.
+  confidence: verified
+  access_notes: Open. Tract-level aggregate, not per-parcel. Per-parcel sales come from 2025_Parcels_with_DINS_data (LastSaleDate/LastSaleAmount) or the Assessor.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_fire_impacted_parcels_sold_by_ct
+- id: lac_ardi_impact_dashboard
+  name: January 2025 Wildfire and Windstorm Impact Dashboard (ARDI Fire Impact Tracker) - 45+ backing services
+  agency: LA County Internal Services Department / ARDI
+  jurisdiction: LA County, by evacuation zone / census tract / ZIP / incident
+  url: https://experience.arcgis.com/experience/fd2016f6ced7420d8c0c4e8c6dd5a5ba
+  access_method: dashboard_backend
+  lookup_keys:
+  - census tract
+  - evacuation zone
+  - ZIP code
+  - incident_name
+  one_row_per: '[''socioeconomic, displacement, insurance, business, air/soil and parcel-impact aggregates for the January 2025 fires'']'
+  history_retained_upstream: varies by layer
+  value_for_prediction: medium - no per-home milestones, but it is where the socioeconomic and displacement covariates live and it names its own upstreams.
+  confidence: verified
+  access_notes: Open. Mostly tract/ZIP/incident aggregates - treat as covariates, not per-home records. Two provenance tables make this the best single discovery surface for County fire data.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_ardi_impact_dashboard
+- id: lac_recovery_policy_pdf_library
+  name: LA County Recovers rebuilding policy, interpretation and exemption document library
+  agency: LA County Public Works / Regional Planning / Public Health (published via file.lacounty.gov)
+  jurisdiction: Unincorporated LA County (some documents are Eaton-specific, most are countywide)
+  url: https://recovery.lacounty.gov/rebuilding/policies-interpretations-exemptions/
+  access_method: pdf_documents
+  lookup_keys:
+  - document title
+  - the numeric file id in the file.lacounty.gov path
+  one_row_per: '[''code interpretations, interim ordinances, program rules and process guidance that define the rebuild tracks and their timelines'']'
+  history_retained_upstream: superseded versions are generally replaced, not archived - mirror them as you find them
+  value_for_prediction: high - these documents define the self-certification, express-lane, pre-approved-plan and bundled-project tracks that the Power BI model measures separately, plus the "FireRebuildsCommonErrorsSheet"
+    which enumerates the plan-check failures that drive resubmittal cycles. Without them the phase model is guesswork rather than policy-grounded.
+  confidence: verified
+  access_notes: robots.txt permits crawling with Crawl-delay 10 - honour it. recovery.lacounty.gov is WordPress on WP Engine behind Imperva Incapsula; the HTML renders fine to a plain GET but /wp-json is
+    challenged. PDFs are served from file.lacounty.gov with numeric id prefixes.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_recovery_policy_pdf_library
+- id: lac_self_certification_program
+  name: LA County Building Plan Self-Certification programme - approved-professional list (Power BI) and programme rules
+  agency: LA County Public Works
+  jurisdiction: Unincorporated LA County fire rebuilds
+  url: https://recovery.lacounty.gov/rebuilding/self-certification/
+  access_method: dashboard_backend
+  lookup_keys:
+  - ProfessionalLicenseNumber
+  - BusinessName
+  - ProfessionalLicenseType
+  one_row_per: '[''roster of professionals approved to self-certify building plans, plus the programme rules and submittal checklists'']'
+  history_retained_upstream: no - current roster only
+  value_for_prediction: high - whether a project is self-certified, express-lane, or pre-approved-plan is the biggest single structural determinant of plan-review duration, and this is where the County
+    publishes who can use the fast path.
+  confidence: partially_verified
+  access_notes: Public embed, no auth. Rows carry business email/phone - drop those columns if republishing. The Power BI model for the rebuild dashboard has matching "SelfCert Received Total" / "SelfCert
+    Issued Total" and "PreApproved Received/Issued Total" measures, so the two can be reconciled.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_self_certification_program
+- id: lac_drp_standard_plan_catalog
+  name: LA County Planning Pre-Approved Standard Plan Catalog (the fast-path plan library)
+  agency: LA County Department of Regional Planning
+  jurisdiction: Unincorporated LA County disaster-recovery rebuilds
+  url: https://planning.lacounty.gov/disaster-recovery/pre-approved-standard-plans/standard-plan-catalog/
+  access_method: pdf_documents
+  lookup_keys:
+  - plan name
+  - designer / firm
+  - fact-sheet PDF filename (carries the approval date)
+  one_row_per: '[''pre-approved standard house plans with per-plan fact sheets'']'
+  history_retained_upstream: yes in effect - old fact sheets stay at their dated upload paths
+  value_for_prediction: medium - the catalogue is small, but knowing which plans are pre-approved lets you detect pre-approved-plan projects from EPIC-LA permit descriptions and separate them from custom
+    designs, which is a large duration difference.
+  confidence: verified
+  access_notes: Open; plain HTTP GET works on planning.lacounty.gov page paths (unlike apps.gis.lacounty.gov and /wp-json on recovery.lacounty.gov, both of which are Incapsula-challenged). Low page count
+    - cheap to mirror.
+  usage:
+  - none
+  researched_in: data/research/source-map/county_state_other.yaml#lac_drp_standard_plan_catalog
+- id: lac_rrcc_recorded_document_index
+  name: LA County Registrar-Recorder/County Clerk - real estate recorded documents and grantor/grantee index
+  agency: Los Angeles County Registrar-Recorder/County Clerk (RR/CC)
+  jurisdiction: All of LA County (City of LA 90272, Malibu, unincorporated)
+  url: https://www.lavote.gov/home/recorder/real-estate-records/viewing-real-estate-records
+  access_method: records_request
+  lookup_keys:
+  - grantor/grantee NAME + recording YEAR (alphabetical index, in person at Norwalk only)
+  - document number + recording date (for copy orders)
+  one_row_per: '[''grant deed / quitclaim (sale or transfer of a burned lot)'', ''Notice of Completion (construction finished; starts 30/60-day lien window)'', "mechanic''s lien and release", ''deed of
+    trust (incl. constru'
+  history_retained_upstream: 1850 to present (on-site index and images)
+  value_for_prediction: high in principle (NOC is the cleanest "construction finished" date; construction DOT = financing secured) but unattainable for free - in-person index search per name only
+  confidence: verified
+  access_notes: 'No free online search by name, document number or APN. Bulk access in California counties is normally sold as a daily index/image subscription to title companies under a separate contract;
+    nothing public was found on the RR/CC site (not probed further). Practical free substitutes: the Assessor ownership-history API (document number + recording date + transfer type for reappraisable/non-reappraisab'
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#lac_rrcc_recorded_document_index
+- id: lac_assessor_portal_api
+  name: LA County Assessor Portal - unauthenticated JSON API (parcel detail, ownership history, assessment history, parcel change, search)
+  agency: Los Angeles County Office of the Assessor
+  jurisdiction: All of LA County (90272 City-of-LA parcels, Malibu, unincorporated)
+  url: https://portal.assessor.lacounty.gov/api/parceldetail?ain={AIN}
+  access_method: dashboard_backend
+  lookup_keys:
+  - AIN (10-digit, no dashes)
+  - free-text address search (/api/search?search=)
+  - legal description (/api/search/legal?legaldesc=)
+  one_row_per: '[''parcel detail (current roll and roll-in-preparation values with reason codes)'', ''ownership/transfer history (recording date + recorder document number + document type + reappraisable
+    flag)'', ''assess'
+  history_retained_upstream: assessment history back to 1983 and transfers back to 1978 on the sampled parcel
+  value_for_prediction: high - per-parcel dated events for M&C reassessment (destruction confirmed), every recorded transfer (lot sales, trust transfers) with recorder document number, and the new-construction
+    completion date and restored improvement value once the Assessor enrols the rebuild
+  confidence: verified
+  access_notes: Undocumented internal API used by the public portal; no published terms for bulk use. Per-AIN calls only, so collect politely (the burn area is ~7-8k parcels, 3-4 calls each). Owner names
+    are NOT returned. Sale price is coded, not disclosed. Expect schema changes when the bundle is redeployed.
+  usage:
+  - snapshot
+  - trajectory
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#lac_assessor_portal_api
+  usage_notes: Collected per parcel by discovery/collect_assessor.py (all residential parcels, ~10 hours at one request per second); refresh monthly, not daily.
+- id: cslb_license_master_bulk
+  name: CSLB Public Data Portal - statewide License Master / Workers' Compensation / Personnel files
+  agency: California Contractors State License Board (Dept. of Consumer Affairs)
+  jurisdiction: Statewide (all active or renewable contractor licences)
+  url: https://www.cslb.ca.gov/OnlineServices/DataPortal/DownLoadFile.ashx?fName=MasterLicenseData&type=C
+  access_method: bulk_file
+  lookup_keys:
+  - LicenseNo (join key to permit contractor-licence fields in LADBS / EPIC-LA / Malibu permits)
+  - BusinessName
+  - ZIPCode
+  - County
+  one_row_per: '[''contractor licence master (one row per licence)'', "workers'' comp policies", ''licence personnel (RMO/RME/officers)'']'
+  history_retained_upstream: snapshot only - cancelled, revoked and expired-non-renewable licences are dropped. Keep your own dated snapshots to see status changes.
+  value_for_prediction: medium - joins permit contractor licence numbers to contractor size/age, classification (B general vs owner-builder), bond and WC status; suspensions or WC lapses during a job are
+    a plausible delay signal. Needs dated snapshots for history.
+  confidence: verified
+  access_notes: Free, no login, no captcha on the data portal. ASP.NET postback; the handler URL is stable. Email addresses excluded by law (B&P 27). Complaint/disciplinary detail is not in the bulk file
+    beyond DiscpCaseRegion / DBCaseNo / disciplinary bond. DCA's Open Data Portal has aggregate licensing/enforcement statistics only.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#cslb_license_master_bulk
+- id: cslb_instant_license_check
+  name: CSLB Instant License Check / License Detail page
+  agency: California Contractors State License Board
+  jurisdiction: Statewide
+  url: https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum={LicenseNo}
+  access_method: html_portal
+  lookup_keys:
+  - licence number
+  - business name
+  - HIS name
+  - personnel name; ZipCodeSearch.aspx by city/zip + classification
+  one_row_per: '[''licence status'', ''classifications'', ''bonds'', "workers'' comp", ''disciplinary / complaint disclosure'', ''personnel'']'
+  history_retained_upstream: disciplinary history disclosed per CSLB disclosure rules (citations ~5 yr, legal actions longer); not tested
+  value_for_prediction: low for automated use (captcha); complaint disclosure would be medium value if obtained by records request
+  confidence: partially_verified
+  access_notes: Captcha-gated - not suitable for automated collection. Use the bulk License Master instead; the complaint-disclosure section exists only here (or via a Public Records Act request).
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#cslb_instant_license_check
+- id: malibu_palisades_rebuild_points_with_times
+  name: City of Malibu Palisades Fire Rebuild Stats - project marker JSON with decision/response times
+  agency: City of Malibu Planning + Environmental Sustainability (Building Safety) - in-house ASP.NET MVC app "mlb-pptsrv"
+  jurisdiction: City of Malibu, Palisades Fire portion (eastern Malibu - Big Rock, Las Flores, Carbon Beach east)
+  url: https://mlb-pptsrv.ci.malibu.ca.us/Home/FireRebuildPoints/?sFireView=vPalisadesRebuildStatsDetailWithTimes
+  access_method: dashboard_backend
+  lookup_keys:
+  - projectNumber (planning case no., e.g. "PVPF 25-098", "APRPF ...", "CDPPF 25-003")
+  - lat/lng (join to parcel by point-in-polygon; NO APN or address in the payload)
+  one_row_per: '[''Palisades Fire rebuild planning case per project'', ''current stage'']'
+  history_retained_upstream: current state only; no event dates except the derived daysToDecision / daysToFirstResponse. Snapshot daily to build stage transitions.
+  value_for_prediction: high - the only per-project Malibu planning/building stage data, with planning turnaround in days; covers the Malibu side that LADBS and EPIC-LA do not
+  confidence: verified
+  access_notes: Undocumented, no published terms. No APN/address, so parcel joins rely on lat/lng. The dashboard's page markup has a "Woolsey" boundary script, so the same app serves both fires.
+  usage:
+  - snapshot
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#malibu_palisades_rebuild_points_with_times
+  snapshot:
+    enabled: true
+    kind: json_list
+  usage_notes: Only per-project stage feed for Malibu; current state only, so daily snapshots build the stage history.
+- id: malibu_palisades_permits_issued_counts
+  name: City of Malibu - Palisades permits issued by type (and by month)
+  agency: City of Malibu Environmental Sustainability Dept (Building Safety)
+  jurisdiction: City of Malibu, Palisades Fire area
+  url: https://mlb-pptsrv.ci.malibu.ca.us/Home/PalisadesPermitsIssued_Read
+  access_method: dashboard_backend
+  lookup_keys:
+  - none - aggregate
+  one_row_per: '[''permit counts by permit type'']'
+  history_retained_upstream: cumulative totals only; ...ByMonthYear_Read gives monthly series (not called)
+  value_for_prediction: low - aggregate calibration only
+  confidence: verified
+  access_notes: Aggregate only; use as a calibration total for per-project data.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#malibu_palisades_permits_issued_counts
+- id: malibu_onbase_public_docs_by_apn
+  name: City of Malibu - OnBase building and planning public documents by APN
+  agency: City of Malibu (Hyland OnBase document repository)
+  jurisdiction: City of Malibu
+  url: https://mlb-pptsrv.ci.malibu.ca.us/Home/OnBaseBuildingAndPlanningPublicDocs?sAPN={APN}
+  access_method: html_portal
+  lookup_keys:
+  - APN
+  one_row_per: '[''building and planning public documents (approved plans, permits, decisions) - inferred from name'']'
+  history_retained_upstream: unknown (OnBase typically holds historic permit records)
+  value_for_prediction: medium - if per-APN document lists include issued permits and finals with dates, this would be Malibu's per-parcel status history
+  confidence: unverified
+  access_notes: Needs a browser-level look to find the list call; reCAPTCHA is loaded on the parent page, so it may gate document retrieval.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#malibu_onbase_public_docs_by_apn
+- id: malibu_woolsey_rebuild_points
+  name: City of Malibu Woolsey Fire rebuild stats (legacy, 2018 fire) - control group
+  agency: City of Malibu (BUOnline ASP.NET app)
+  jurisdiction: City of Malibu, Woolsey Fire 2018
+  url: https://malibupermits.ci.malibu.ca.us/WFStatsNew.asmx/WFRebuildPoints
+  access_method: dashboard_backend
+  lookup_keys:
+  - projectNumber
+  - lat/lng
+  one_row_per: '[''Woolsey rebuild project stage'']'
+  history_retained_upstream: current state; 7-year-old fire, so most rows are complete
+  value_for_prediction: medium - long-horizon base rate for Malibu completion; current state only, no dates
+  confidence: verified
+  access_notes: Same caveats as the Palisades endpoint. Useful as a prior on how long Malibu rebuilds take to reach completion (only ~62% complete after 7 years).
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#malibu_woolsey_rebuild_points
+- id: malibu_gis_public_viewer
+  name: City of Malibu GIS Public Viewer (Experience Builder) and Community Map
+  agency: City of Malibu GIS (ArcGIS Online owner Malibu_GIS)
+  jurisdiction: City of Malibu
+  url: https://experience.arcgis.com/experience/47d2fe80405a4f0f9aa73a903b535962
+  access_method: arcgis_rest
+  lookup_keys:
+  - map layers - zoning
+  - parcels
+  - coastal zone
+  - ESHA (not enumerated)
+  one_row_per: '[''reference GIS layers'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low - constraint layers only
+  confidence: partially_verified
+  access_notes: Open. Reference layers only; no permit status found.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#malibu_gis_public_viewer
+- id: comm_malibu_rebuild_permits_student_mirror
+  name: malibu_rebuild_permits (third-party ArcGIS mirror of the Malibu marker feed) + "Permit data LA County City of LA Malibu"
+  agency: Unofficial - ArcGIS Online (university org services2 iq8zYa0SRsvIFFKz)
+  jurisdiction: City of Malibu (Palisades Fire)
+  url: https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/malibu_rebuild_permits/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - projectNumber
+  - geometry
+  - parcel_num_std (null in sample)
+  one_row_per: '[''snapshot of Malibu rebuild markers with harmonised status'']'
+  history_retained_upstream: one snapshot (2026-06-20) - usable as a dated historical point for the Malibu feed
+  value_for_prediction: low-medium - one dated historical snapshot
+  confidence: verified
+  access_notes: Unofficial student/research mirror; may vanish. Its value is the June 2026 snapshot for back-filling stage history.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#comm_malibu_rebuild_permits_student_mirror
+- id: ccc_public_data_portal_accela
+  name: California Coastal Commission Public Data Portal (Accela Civic Platform) - CDP / appeal / exemption / waiver records
+  agency: California Coastal Commission
+  jurisdiction: 'Coastal zone statewide; for this project the Pacific Palisades coastal zone (City of LA, which has no certified LCP, so '
+  url: https://cacc-prod.accela.com/portal/core/index
+  access_method: html_portal
+  lookup_keys:
+  - application number (e.g. 5-25-xxxx, A-4-MAL-25-xxxx)
+  - address / APN (expected for Accela record search - not tested)
+  one_row_per: '[''coastal development permits'', ''appeals'', ''exemptions'', ''waivers (de minimis / emergency)'', ''emergency permits'', ''LCP amendments'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low-medium - few Palisades rebuilds go through CCC itself; the main use is flagging coastal-zone parcels with an extra (or waived) approval step
+  confidence: partially_verified
+  access_notes: 'Needs a browser session to learn the search form and result URL pattern. Monthly agendas and staff reports live at https://www.coastal.ca.gov/meetings/agenda/ (hash-routed, e.g. #/2019/11/thr/8/a/0)
+    with PDFs on documents.coastal.ca.gov - not probed this run.'
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#ccc_public_data_portal_accela
+- id: ccc_gis_and_coastal_zone_layers
+  name: Coastal Commission GIS Data hub + permit/appeal jurisdiction and coastal zone boundary layers
+  agency: California Coastal Commission (ArcGIS Online, services9 wwVnNW92ZHUIr0V0); LA County DRP copy CA_CO
+  jurisdiction: Statewide coastal zone; LA County copy covers Malibu / Palisades
+  url: https://services9.arcgis.com/wwVnNW92ZHUIr0V0/arcgis/rest/services/Coastal_Zone_Boundary/FeatureServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry (parcel intersect)
+  one_row_per: '[''coastal zone boundary'', ''permit/appeal jurisdiction lines (drafts for SD, Mendocino, Santa Cruz)'', ''armor structure locations'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low - a static covariate (coastal zone yes/no) already available elsewhere
+  confidence: partially_verified
+  access_notes: Open. No per-permit point layer exists publicly for LA County.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#ccc_gis_and_coastal_zone_layers
+- id: ccc_fire_rebuild_waivers
+  name: Coastal Act requirements suspended for LA fire rebuilds (Executive Orders) and CCC wildfire page
+  agency: Office of the Governor / California Coastal Commission
+  jurisdiction: Palisades and Eaton burn areas
+  url: https://www.coastal.ca.gov/wildfire-resilience/
+  access_method: pdf_documents
+  lookup_keys:
+  - n/a
+  one_row_per: '[''policy - suspension of coastal development permit requirement for rebuilds'']'
+  history_retained_upstream: n/a
+  value_for_prediction: medium as context - explains why CDP data is mostly absent; in-kind vs major-rebuild category (Malibu caseCategory, LADBS scope) is the real predictor
+  confidence: partially_verified
+  access_notes: Orders are on gov.ca.gov. The waiver means no per-parcel CCC record exists for most rebuilds.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#ccc_fire_rebuild_waivers
+- id: ca_lafires_portal
+  name: State of California LA Fires recovery hub (ca.gov/lafires)
+  agency: Governor's Office / GovOps / Cal OES
+  jurisdiction: Palisades + Eaton burn areas
+  url: https://www.ca.gov/lafires/
+  access_method: other
+  lookup_keys:
+  - address (Cal OES lookup app)
+  one_row_per: '[''links out to rebuild guidance; Cal OES instant lookup app'']'
+  history_retained_upstream: n/a
+  value_for_prediction: low - signposting only
+  confidence: partially_verified
+  access_notes: 'Open. Next step: resolve the Cal OES lookup appid (calema org) to its feature service - likely the DINS/debris layers already mapped.'
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#ca_lafires_portal
+- id: cdi_wildfire_claims_data
+  name: California Department of Insurance - LA wildfire claims data calls (Palisades/Eaton)
+  agency: California Department of Insurance
+  jurisdiction: LA fires, statewide insurers
+  url: https://www.insurance.ca.gov/
+  access_method: pdf_documents
+  lookup_keys:
+  - fire
+  - ZIP code (per the LA County Claims_and_Losses extract already mapped)
+  - line of business
+  one_row_per: '[''claims counts'', ''paid losses'', ''total losses by fire/ZIP; possibly by top insurers in press releases'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low-medium - ZIP-level funding context only; no per-home grain exists publicly
+  confidence: unverified
+  access_notes: Expect press-release PDFs/XLSX; no API known. Carrier-level breakdowns appear only in aggregate statements.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#cdi_wildfire_claims_data
+- id: calosha_excavation_permits
+  name: Cal/OSHA annual and project permits (excavation >5 ft, construction of structures >36 ft, demolition) and IMIS inspection lookup
+  agency: California DIR - Division of Occupational Safety and Health
+  jurisdiction: Statewide
+  url: https://www.dir.ca.gov/dosh/permits.html
+  access_method: records_request
+  lookup_keys:
+  - employer name; OSHA establishment search (federal IMIS at osha.gov/ords/imis/establishment.html covers Cal/OSHA inspections)
+  one_row_per: '[''annual permit holders'', ''project permits/notifications'', ''inspections and citations'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low - employer-level, sparse
+  confidence: unverified
+  access_notes: Likely PRA only for permit data.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#calosha_excavation_permits
+- id: hcd_factory_built_housing
+  name: HCD Factory-Built Housing / Manufactured Housing approvals and insignia lookup
+  agency: California Dept. of Housing and Community Development (Codes and Standards)
+  jurisdiction: Statewide
+  url: https://www.hcd.ca.gov/building-standards/factory-built-housing
+  access_method: html_portal
+  lookup_keys:
+  - manufacturer
+  - plan approval number
+  - insignia/serial number (from background)
+  one_row_per: '[''approved factory-built housing manufacturers and plan approvals; manufactured home registration/titling'']'
+  history_retained_upstream: unknown
+  value_for_prediction: low - not per-parcel
+  confidence: unverified
+  access_notes: n/a
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#hcd_factory_built_housing
+- id: ca_geotracker_envirostor_cleanup
+  name: State Water Board GeoTracker and DTSC EnviroStor cleanup sites
+  agency: State Water Resources Control Board / Dept. of Toxic Substances Control
+  jurisdiction: Statewide
+  url: https://geotracker.waterboards.ca.gov/
+  access_method: bulk_file
+  lookup_keys:
+  - site global ID
+  - address
+  - lat/lon
+  one_row_per: '[''cleanup sites (LUST, SLIC)'', ''DTSC EnviroStor sites; bulk downloads exist (from background)'']'
+  history_retained_upstream: full
+  value_for_prediction: low - not residential-lot grain
+  confidence: unverified
+  access_notes: n/a
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#ca_geotracker_envirostor_cleanup
+- id: sce_arcgis_org_undergrounding
+  name: Southern California Edison public ArcGIS org - undergrounding / covered-conductor / outage / rebuild-linework layers
+  agency: Southern California Edison
+  jurisdiction: SCE territory - covers Malibu and unincorporated Santa Monica Mountains; NOT the City of LA (Pacific Palisades is LADWP)
+  url: https://services5.arcgis.com/z6hI6KRjKHvhNO0r/arcgis/rest/services
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  - AssetmRID
+  one_row_per: '[''Undergrounding_Completed_Work_view / Undergrounding_Planned_work_view'', ''Covered_Conductor_*_view'', ''GridHardeningSummary_view'', ''Eaton_And_Palisades_Fire_Perimeter_view'', ''Altadena_Rebuild_Linework'
+  history_retained_upstream: none in the sampled layer
+  value_for_prediction: low - no Palisades/Malibu rebuild linework; undergrounding geometry only as a neighbourhood covariate
+  confidence: verified
+  access_notes: Open. No per-customer reconnection data for Palisades/Malibu.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#sce_arcgis_org_undergrounding
+- id: socalgas_service_restoration
+  name: SoCalGas service restoration / meter-set information for the Palisades
+  agency: Southern California Gas Company
+  jurisdiction: Pacific Palisades, Malibu
+  url: https://www.socalgas.com/
+  access_method: other
+  lookup_keys: n/a
+  one_row_per: '[''press updates on relight / service restoration; outage map'']'
+  history_retained_upstream: n/a
+  value_for_prediction: high if it existed (meter set is a near-final milestone) but no public route is known
+  confidence: unverified
+  access_notes: Probably exists only as a customer-account status or PRA-exempt utility data (CPUC-regulated private utility; not subject to the CPRA).
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#socalgas_service_restoration
+- id: naip_california
+  name: USDA NAIP aerial imagery (California)
+  agency: USDA FPAC Business Center (APFO); mirrored on Microsoft Planetary Computer STAC
+  jurisdiction: Statewide
+  url: https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-118.56,34.03,-118.50,34.06&sortby=-datetime&limit=3
+  access_method: imagery
+  lookup_keys:
+  - bbox / date
+  one_row_per: '[''4-band orthoimagery'']'
+  history_retained_upstream: multi-decade archive
+  value_for_prediction: medium in future (one 2026 frame would give a free construction-status snapshot); none today
+  confidence: verified
+  access_notes: Public domain. 0.6 m is enough to see slabs, framing and roofs per lot once a post-fire year arrives.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#naip_california
+- id: noaa_emergency_response_imagery_ca_fire_2025
+  name: NOAA NGS Emergency Response Imagery - "California Fire (2025)"
+  agency: NOAA National Geodetic Survey, Remote Sensing Division
+  jurisdiction: Palisades and Eaton burn areas
+  url: https://storms.ngs.noaa.gov/storms/2025_eri/index.html#12.11/34.04458/-118.50875
+  access_method: imagery
+  lookup_keys:
+  - map tiles / downloadable tarballs by flight date (typical for storms.ngs.noaa.gov)
+  one_row_per: '[''high-resolution RGB ortho mosaic'']'
+  history_retained_upstream: archived indefinitely on storms.ngs.noaa.gov
+  value_for_prediction: low for timelines (single date at t=0)
+  confidence: partially_verified
+  access_notes: Public domain (US Government). Useful as a dated destroyed/standing baseline, not for progress.
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#noaa_emergency_response_imagery_ca_fire_2025
+- id: sentinel2_l2a
+  name: Copernicus Sentinel-2 L2A
+  agency: ESA / Copernicus (mirrors - Planetary Computer, AWS Earth Search)
+  jurisdiction: Global
+  url: https://earth-search.aws.element84.com/v1
+  access_method: imagery
+  lookup_keys:
+  - bbox / date / cloud cover
+  one_row_per: '[''10 m multispectral'', ''~5-day revisit'']'
+  history_retained_upstream: 2015-present
+  value_for_prediction: low - too coarse for per-lot progress
+  confidence: unverified
+  access_notes: Free and open (Copernicus licence).
+  usage:
+  - none
+  researched_in: data/research/source-map/state_recorder_malibu.yaml#sentinel2_l2a
+- id: ladbs_idis_document_search
+  name: LADBS IDIS Public Records - Document Search (scanned building records index)
+  agency: LADBS
+  jurisdiction: city
+  url: https://ladbsdoc.lacity.org/IDISPublic_Records/idis/DocumentSearch.aspx
+  access_method: html_portal
+  lookup_keys:
+  - address (house number + street name; then pick from an address-candidate list)
+  - legal description (tract / block / lot / arb, or map reference)
+  - assessor book / page / parcel
+  - document number (permit number e.g. 25010-10000-03188, affidavit AFF/PKG/OB/NC, ZI, ORD, BF)
+  - document type + sub type, with document date from/to
+  one_row_per: '[''77 document types in lstDocType, including BUILDING PERMIT, CERTIFICATE OF OCCUPANCY, CERTIFICATE OF OCCUPANCY-TEMP, AFFIDAVIT, GRADING, CITY PLANNING CASE, ZONING ADMINISTRATOR CASE,
+    ZONING INFORMA'
+  history_retained_upstream: yes — archive back to the 1950s for the test parcel
+  value_for_prediction: medium — not a plan-check feed, but it is the only public place where a GRADING / SOILS & GEOLOGY FILE / DEPARTMENT LETTER / FOUNDATION INVESTIGATION REPORT for a lot appears, and
+    prior grading/compaction files flag lots with a geotechnical history (a likely driver of longer plan check). Use per-parcel and on demand only.
+  confidence: verified
+  access_notes: 'Scriptable with a cookie jar plus viewstate replay: GET form -> POST search -> POST address selection -> grid. Paging is __doPostBack(''btnOne''..''btnTen''). Works without captcha or login
+    for this single test; do not bulk-crawl (one parcel = 3-4 heavy POSTs of ~150-270 KB). Page text says documents without an image must be requested from records.ladbs@lacity.org or by appointment. The
+    navigatela.lac'
+  usage:
+  - none
+  usage_notes: Research reported that the advanced search accepts Disaster ID WF1-25 to list wildfire-rebuild documents. Not yet tested by us.
+  researched_in: data/research/source-map/city_portals_gap.yaml#ladbs_idis_document_search
+- id: ladbs_idis_document_image
+  name: LADBS IDIS scanned document image (PDF) for a document GUID
+  agency: LADBS
+  jurisdiction: city
+  url: https://ladbsdoc.lacity.org/IDISPublic_Records/idis/StPdfViewer.aspx?Library=IDIS&Id={GUID}&ObjType=2&Op=View
+  access_method: pdf_documents
+  lookup_keys:
+  - document GUID taken from the IDIS result grid (session cookie from the search)
+  one_row_per: '[''scanned issued building permit card (6 pages for the test permit)'', ''CofO'', ''grading files'']'
+  history_retained_upstream: yes (static images)
+  value_for_prediction: low-medium — gives reviewer assignment (BLDG. PC By) and the plan check number per issued permit, plus PCIS overlay/checklist flags (special inspections, LID, hillside) as of issuance.
+    Only for issued permits, and only through OCR, one 7 MB PDF at a time.
+  confidence: verified
+  access_notes: Needs the GUID from a search result; images are large scans, so OCR is required. The reviewer (plan checker) name and plan check number are the only plan-check-process fields here that are
+    not in the Socrata/ArcGIS feeds.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#ladbs_idis_document_image
+- id: ladbs_pcis_ceis_data_purchase
+  name: LADBS Request to Purchase PCIS / CofO / CEIS Data (bulk monthly extract) with record layouts
+  agency: LADBS (General Analysis and Budget Services)
+  jurisdiction: city
+  url: https://dbs.lacity.gov/sites/default/files/efs/forms/request-to-purchase-pcis-certificate-of-occupancy-and-or-ceis-data.pdf
+  access_method: records_request
+  lookup_keys:
+  - calendar month of permit ISSUANCE (or CofO
+  - or CEIS case closure / CSR creation)
+  one_row_per: '[''Building permit data from PCIS, permits issued in one calendar month'', ''Building permit data with CofO data from PCIS'', ''Mechanical and electrical permit data from PCIS'', ''Code
+    enforcement cases (cl'
+  history_retained_upstream: each monthly file is a snapshot of that month's issuances
+  value_for_prediction: low — everything in it (valuation, contractor + license, units, stories, CofO) is already in the free Socrata sets pi9x-tg5x / 3f9m-afei, and it contains no plan-check process data.
+    The non-transferable clause makes it unsuitable for an open dataset.
+  confidence: verified
+  access_notes: Cost $22.73 per month per data type (both building + mechanical for one month = $45.52); one-time month or 6/12-month subscription. Delivered as ASCII fixed-length file by CD (US mail) or
+    e-mail. Pay by check by mail, or card in person at a LADBS cashier (Metro 201 N Figueroa 4th fl Counter G; Van Nuys; West LA 1828 Sawtelle; South LA; San Pedro). Data sold AS IS, non-refundable and
+    NON-TRANSFERAB
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#ladbs_pcis_ceis_data_purchase
+- id: ladbs_soils_geology_report_lookup
+  name: LADBS soils/geology report approval lookup or Grading Division report listing (searched for; none exists)
+  agency: LADBS Grading Division
+  jurisdiction: city
+  url: https://dbs.lacity.gov/forms-and-publications?title=geolog
+  access_method: other
+  lookup_keys:
+  - n/a
+  one_row_per: '["Forms/publications only: IB/P/BC 2026-131 (contaminated materials during geological exploration), IB/P/BC 2026-132 (soils/geology report requirements for parcel maps), IB/P/BC 2026-157
+    ''Compaction, '
+  history_retained_upstream: n/a
+  value_for_prediction: low — confirms the absence; geotechnical review timing must be inferred from correction dates in the existing feeds or from IDIS documents.
+  confidence: verified
+  access_notes: The forms listing is a Drupal view; the exposed GET filter `title=<text>` works and is the practical substitute for the blocked site search. The site also exposes an AI assistant endpoint
+    (/api/chatbot/ask in drupalSettings) that was NOT probed.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#ladbs_soils_geology_report_lookup
+- id: ladbs_prism_building_records
+  name: LADBS PRISM ('Search Online Building Records', new records search linked from dbs.lacity.gov)
+  agency: LADBS
+  jurisdiction: city
+  url: https://prism.dbs.lacity.gov/
+  access_method: html_portal
+  lookup_keys:
+  - unknown (site not reachable)
+  one_row_per: '["building records (per the LADBS menu; the site AI assistant describes it as ''Building Records (PRISM)'')"]'
+  history_retained_upstream: unknown
+  value_for_prediction: unknown — record as blocked.
+  confidence: unverified
+  access_notes: Appears to be the successor/companion to IDIS. Blocked by a JavaScript challenge; manual browser use only. IDIS (ladbsdoc.lacity.org) still answers and covers document images.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#ladbs_prism_building_records
+- id: zimas_public_app
+  name: ZIMAS Public (Zone Information and Map Access System), Angular app v3.6
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://zimas.lacity.org/
+  access_method: html_portal
+  lookup_keys:
+  - PIN (e.g. '129B129   219')
+  - APN
+  - address
+  - case number
+  - legal description
+  one_row_per: '[''parcel profile across data tabs'']'
+  history_retained_upstream: no (current profile)
+  value_for_prediction: see zimas_web_service_api
+  confidence: verified
+  access_notes: Profile data is not in the HTML; scripting it means calling zm4WS (see next entry).
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#zimas_public_app
+- id: zimas_web_service_api
+  name: ZIMAS Web Service (zmaWS / zm4WS) — parcel data by PIN/APN, documented in Swagger
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://zimas.lacity.org/zmaWS-doc/swagger/index.html
+  access_method: other
+  lookup_keys:
+  - PIN
+  - APN
+  - house number + street name
+  one_row_per: '[''all ZIMAS data tabs for a parcel incl. case numbers'', ''overlays'', ''hazards'']'
+  history_retained_upstream: ''
+  value_for_prediction: 'high if a key is granted — one call per PIN gives coastal zone, hillside/BHO, specific plan, geohazard flags and ALL linked Planning case numbers (incl. CDPs), i.e. the complete
+    set of routing features for plan-check duration. Without a key: use the ArcGIS layers.'
+  confidence: partially_verified
+  access_notes: The public web bundle contains an API key; it was NOT used, because the service answers 401 without one and the Swagger says a key is needed. Request a key from the ZIMAS Help Desk (zimas@lacity.org,
+    listed as Swagger contact; terms at zimas.lacity.org/Terms.aspx) before any scripted use. The same overlay attributes exist as open ArcGIS layers (entries below), so a key is only needed for per-parce
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#zimas_web_service_api
+- id: zimas_arcgis_landbase
+  name: ZIMAS ArcGIS Server — zm4/landbase (parcel polygons with PIN/APN)
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://zimas.lacity.org/arcgis/rest/services/zm4/landbase/MapServer/105
+  access_method: arcgis_rest
+  lookup_keys:
+  - PIN
+  - BPP (APN)
+  - tract/block/lot
+  - geometry
+  one_row_per: '[''parcel polygon'']'
+  history_retained_upstream: ''
+  value_for_prediction: low — keys only.
+  confidence: verified
+  access_notes: Useful as the PIN<->APN crosswalk (Socrata pi9x-tg5x also carries pin_nbr + apn).
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#zimas_arcgis_landbase
+- id: dcp_pacific_palisades_catex
+  name: DCP Pacific_Palisades_CATEX — Coastal Commission Categorical Exclusion Order area
+  agency: LA City Planning (DCP) / California Coastal Commission
+  jurisdiction: city
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Pacific_Palisades_CATEX/FeatureServer/107
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry (point-in-polygon)
+  one_row_per: '["Categorical Exclusion order area polygon (layer ''CategoricalExclusionOrderAreaCATEX_4425'')"]'
+  history_retained_upstream: ''
+  value_for_prediction: medium — a per-parcel binary (inside CATEX or not) that changes whether a coastal rebuild needs a Planning CDP step.
+  confidence: verified
+  access_notes: Pair with a Coastal Zone / Dual Jurisdiction layer (not found as an open city layer in this probe; ZIMAS COASTZN carries it per parcel behind the API key).
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#dcp_pacific_palisades_catex
+- id: dcp_entitlement_case_filings_2025
+  name: DCP EntitlementCaseFilings_2025 — discretionary Planning case filings (2025 archive)
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/EntitlementCaseFilings_2025/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - USER_CaseNumber
+  - USER_CaseID
+  - USER_Address (geocoded point)
+  - USER_CommunityPlanArea
+  one_row_per: '[''Planning case filing (PCTS)'', ''one row per case'']'
+  history_retained_upstream: yes — append-only archive of filings
+  value_for_prediction: medium — the low Palisades count confirms like-for-like EO1 rebuilds mostly skip Planning cases; a rebuild address that DOES appear here (CDP, ZA adjustment, BSA appeal) is a strong
+    'longer path' signal. Join by address.
+  confidence: verified
+  access_notes: 'Dates are strings like ''7-Jan-25''. Earlier archives: EntitlementCaseFilings_2021..2024, New_PCTS_Case_Filings_Updated_All (actually 2020, 1829 rows, last edit 2021-03). Filing only, no
+    decision or decision date (see dcp_biweekly_cases_completed).'
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#dcp_entitlement_case_filings_2025
+- id: dcp_new_pcts_case_filings
+  name: DCP New_PCTS_Case_Filings — current-year Planning case filings (2026)
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/New_PCTS_Case_Filings/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - USER_CaseNumber
+  - USER_Address
+  - USER_CommunityPlanArea
+  one_row_per: '[''Planning case filing'']'
+  history_retained_upstream: yes for the current year (archived to EntitlementCaseFilings_<year>)
+  value_for_prediction: medium — same reasoning as the 2025 archive.
+  confidence: verified
+  access_notes: Poll every two weeks and keep the rows; the layer is rolled into a yearly archive.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#dcp_new_pcts_case_filings
+- id: dcp_biweekly_cases_completed
+  name: DCP BiWeeklyCasesCompleted — Planning cases completed in the latest two-week period
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/BiWeeklyCasesCompleted/FeatureServer/0
+  access_method: arcgis_rest
+  lookup_keys:
+  - CASE_NUM
+  - CASE_ID
+  - Address
+  - CommunityPlanArea
+  one_row_per: '[''Planning case completion'']'
+  history_retained_upstream: no — rolling two-week window (47 rows); archives exist as BiWeekly_Cases_Archived_2021/2022/2023/2025 and CasesCompleted_2024 (not probed)
+  value_for_prediction: medium — AppDate to CompletionDate is the Planning-stage duration for the few rebuilds that need a case.
+  confidence: verified
+  access_notes: Snapshot every two weeks to build history; check the archive layers for back data.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#dcp_biweekly_cases_completed
+- id: dcp_coastal_and_canyon_bluff_parcels
+  name: DCP Coastal_and_Canyon — parcels flagged Coastal Bluff or Canyon Bluff
+  agency: LA City Planning (DCP)
+  jurisdiction: city
+  url: https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Coastal_and_Canyon/FeatureServer/79
+  access_method: arcgis_rest
+  lookup_keys:
+  - pin
+  - bpp (APN)
+  - geometry
+  one_row_per: '[''parcel polygon with bluff type'']'
+  history_retained_upstream: ''
+  value_for_prediction: medium — bluff parcels in the Palisades get extra geology review; a direct per-parcel feature.
+  confidence: verified
+  access_notes: Join on pin or bpp. Use blufftype, not the empty flag columns.
+  usage:
+  - snapshot
+  - trajectory
+  researched_in: data/research/source-map/city_portals_gap.yaml#dcp_coastal_and_canyon_bluff_parcels
+  snapshot:
+    enabled: true
+    where: 1=1
+  usage_notes: Per-parcel bluff type; a lot-characteristic feature.
+- id: lahub_city_planning_department_mapserver
+  name: LAHub City_Planning_Department MapServer (zoning, specific plans, case polygons)
+  agency: LA City Planning (served on City GeoHub)
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/City_Planning_Department/MapServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry; CASE_NUM on case layers
+  one_row_per: '[''case polygons with CASE_NUM, CASE_TYPE: Certificate of Compliance Cases (1), Division of Land (5), Parcel Map Exemptions (13), Parcel Map Violations (14), Preliminary Parcel Maps (16),
+    Private Stree'
+  history_retained_upstream: ''
+  value_for_prediction: low-medium — static overlay features; case layers are land-division cases, not CDPs.
+  confidence: partially_verified
+  access_notes: Specific plans relevant to the Palisades must be found by intersecting layer 19.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#lahub_city_planning_department_mapserver
+- id: lahub_special_areas_mapserver
+  name: LAHub Special_Areas MapServer (hillside, fire, high wind, SEA)
+  agency: City of Los Angeles (LADBS/DCP layers on GeoHub)
+  jurisdiction: city
+  url: https://maps.lacity.org/lahub/rest/services/Special_Areas/MapServer
+  access_method: arcgis_rest
+  lookup_keys:
+  - geometry
+  one_row_per: '[''Energy Zones (0)'', ''Fire Brush Clearance Zone (1)'', ''Fire District No.1 (2)'', ''High Wind Area (4)'', ''Hillside Grading Area (5'', ''H_TYPE)'', ''Hillside Ordinance (6'', ''H_TYPE)'',
+    ''Significant Ecologic A'
+  history_retained_upstream: ''
+  value_for_prediction: medium — hillside lots go through grading/geology review and are a known driver of longer plan check.
+  confidence: partially_verified
+  access_notes: These are exactly the flags LADBS prints on the issued permit (Hillside Grading Area, Hillside Ordinance, VHFHSZ, Energy Zone). Geohazard zones (landslide, liquefaction, fault) are in Geotechnical_and_Hydrological_Information,
+    already in city.yaml. The DCP org also lists Hillside_Areas_Brentwood, Hillside_Clip_SP, Specific_Plan_Area_CityWide (not probed).
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#lahub_special_areas_mapserver
+- id: blocked_hosts_not_retried
+  name: Hosts that refused automated requests (recorded, not retried or worked around)
+  agency: City of Los Angeles
+  jurisdiction: city
+  url: https://www.ladbsservices2.lacity.org/OnlineServices/
+  access_method: other
+  lookup_keys:
+  - n/a
+  one_row_per: '[''www.ladbsservices2.lacity.org — permit detail incl. per-department clearance list, parcel profile report, rebuild letter (known 403; this is where clearance-by-clearance status and dates
+    are shown p'
+  history_retained_upstream: n/a
+  value_for_prediction: n/a
+  confidence: verified
+  access_notes: Per-department clearances with dates and correction-cycle history are visible publicly only on the blocked ladbsservices2 permit detail page. The open alternative for cycle timing is the
+    WildfireRecovery permit table (SUBMIT_DATE, CORRECTIONS_ISSUED_DATE, PC_APPROVED_DATE) plus snapshotting PERMIT_STATUS and the DCP Pacific_Palisades_Rebuild_Permits_Statuses stages (city.yaml / arcgis_enumeration.
+  usage:
+  - none
+  researched_in: data/research/source-map/city_portals_gap.yaml#blocked_hosts_not_retried
+- id: ladbs_permit_detail_page
+  name: LADBS Permit and Inspection Report Detail (per-permit page)
+  agency: LADBS
+  jurisdiction: city
+  url: https://www.ladbsservices2.lacity.org/OnlineServices/PermitReport/PcisPermitDetail?id1={5 digits}&id2={5 digits}&id3={5 digits}
+  access_method: html_portal
+  lookup_keys:
+  - permit number split into its three parts
+  one_row_per: permit
+  history_retained_upstream: yes - the page itself lists every dated status change, clearance and inspection
+  value_for_prediction: 'highest of any uncollected source: the only public place with the plan-check status history and the department-by-department clearance list'
+  confidence: layout verified from one page saved through a browser on 2026-09-24 (data/raw/pcis/25010-10000-03188.dom.json)
+  access_notes: 'The host answers scripts with 403 (firewall requiring a browser). Not worked around. Routes open to us: a public-records request to LADBS for these tables, or owner-approved collection
+    through a real browser.'
+  page_layout:
+    header:
+    - Application / Permit
+    - Plan Check / Job No.
+    - Group
+    - Type
+    - Sub-Type
+    - Primary Use
+    - Work Description
+    - Permit Issued
+    - Issuing Office
+    - Current Status
+    - Certificate of Occupancy
+    Permit Application Status History: event, date, person - e.g. Submitted, Assigned to Plan Check Engineer, Corrections Issued, Quality Review Completed, Plan Check Approved, Issued
+    Permit Application Clearance Information: clearance name, status, date, person - e.g. Sewer availability, Trees in Parkway, BHO/Hillside ordinance, Hydrant and Access approval, Low Impact Development
+      (LID), Grading Pre-Inspection
+    Contact Information: contractor (or Owner-Builder), engineer with licence number
+    Inspector Information: assigned inspectors
+    Pending Inspections: scheduled requests
+    Inspection Request History: inspection type, date, result, inspector - the same events as Socrata 9w5z-rg2h plus the inspector
+  not_available_elsewhere:
+  - plan check engineer assignment date
+  - quality review date
+  - every clearance with its date
+  - contractor versus owner-builder
+  - inspector per inspection
+  usage:
+  - snapshot
+  snapshot:
+    enabled: true
+    kind: permit_detail
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "data/raw/snapshots/malibu_palisades_rebuild_points_with_times/20261121T203545Z",
+    "status": "complete",
+    "finished_at": "2026-11-21T20:35:45.954335+00:00",
+    "source_id": "malibu_palisades_rebuild_points_with_times",
+    "rows": 302,
+    "rows_sha256": "4e505a3d5f652f0a249f19ae9dfc1f0599c72df14b0c1fcb29d531e552552004"
+  },
+  {
+    "path": "data/raw/snapshots/malibu_palisades_rebuild_points_with_times/20261123T203625Z",
+    "status": "complete",
+    "finished_at": "2026-11-23T20:36:25.762446+00:00",
+    "source_id": "malibu_palisades_rebuild_points_with_times",
+    "rows": 302,
+    "rows_sha256": "745a43343ef057f86567b743e8f900fa86c17eef7f88c1513c7916124320b3cd"
+  }
+]
