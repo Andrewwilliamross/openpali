@@ -12,7 +12,7 @@ import httpx
 import yaml
 
 from openpali.discovery.snapshot import fetch_arcgis
-from .pcis import ReportHTML, extract
+from .pcis import extract
 from .storage import digest, encode, now, rows_at, write
 
 INDEX = Path("Docs/DataIndex/sources.yaml")
@@ -172,16 +172,7 @@ def fetch(client, source, run):
                         raise ValueError("permit export outside snapshot day")
                     write(checkpoint, encode(extract(envelope["dom"], permit)))
             if not checkpoint.exists():
-                ids = permit.split("-")
-                time.sleep(2)
-                parser = ReportHTML()
-                parser.feed(
-                    client.get(
-                        url.split("?")[0], params=dict(zip(("id1", "id2", "id3"), ids))
-                    ).text
-                )
-                parser.close()
-                write(checkpoint, encode(extract(parser.doc, permit)))
+                raise FileNotFoundError("missing date-qualified rendered permit export")
             rows.append(json.loads(checkpoint.read_bytes()))
         require_inventory(keys, [r["permit"] for r in rows])
         return {"fields": [{"name": k} for k in sorted(rows[0])]}, rows

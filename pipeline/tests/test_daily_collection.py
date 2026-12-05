@@ -35,3 +35,38 @@ def test_resume_and_reject_duplicate_or_missing(tmp_path):
     collect(tmp_path, None, [source])
     assert len(list((tmp_path / "attempts").iterdir())) == 2
     assert rows_at(tmp_path / source["id"]) == projects
+
+
+def test_rendered_export_requires_matching_capture_day(tmp_path, monkeypatch):
+    import gzip
+    from openpali.daily.collect import fetch
+    from openpali.daily.storage import digest, encode, write
+    from openpali.daily.ingest import validate
+
+    doc = json.loads((EXAMPLES / "permit-detail.json").read_bytes())
+    permit = doc["detail"][0][1]
+    src = next(s for s in sources() if s["snapshot"].get("kind") == "permit_detail")
+    parent = src["snapshot"]["keys_from"]
+    run = tmp_path / "2026-09-25"
+    body = encode([json.loads((EXAMPLES / "lot.json").read_bytes())[parent][0]])
+    write(run / parent / "rows.json.gz", gzip.compress(body))
+    write(
+        run / parent / "manifest.json",
+        encode({"rows": 1, "status": "complete", "rows_sha256": digest(body)}),
+    )
+    inbox = tmp_path / "exports"
+    monkeypatch.setenv("OPENPALI_PERMIT_EXPORTS", str(inbox))
+    with pytest.raises(FileNotFoundError):
+        fetch(None, src, run)
+    path = inbox / run.name / (permit + ".json")
+    write(path, encode({"dom": doc, "captured_at": "2026-09-24T20:38:00+00:00"}))
+    with pytest.raises(ValueError, match="outside snapshot day"):
+        fetch(None, src, run)
+    write(
+        path,
+        encode({"dom": doc, "captured_at": "2026-09-24T20:38:00-07:00"}),
+        replace=True,
+    )
+    layer, rows = fetch(None, src, run)
+    validate(src["id"], layer, rows)
+    assert rows == [extract(doc, permit)]

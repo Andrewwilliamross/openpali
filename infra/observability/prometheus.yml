@@ -15,6 +15,7 @@ scrape_configs:
     static_configs:
       - targets:
           - http://api:8000/health/ready
+          - http://api:8000/v1/trajectory/health
           - http://web:80/
           - http://mlflow:5000/health
           - http://prefect-server:4200/api/health

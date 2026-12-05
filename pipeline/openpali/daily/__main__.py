@@ -167,7 +167,7 @@ def daily(day: date, state: Path, archive: Path, replay: bool = False):
             if not replay:
                 (state / "alert.json").unlink(missing_ok=True)
             return result
-        except Exception as exc:
+        except BaseException as exc:
             record.update(status="failed", failed_step=step, error=type(exc).__name__)
             if not replay:
                 write(

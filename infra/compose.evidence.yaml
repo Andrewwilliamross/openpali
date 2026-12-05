@@ -4,5 +4,7 @@ services:
   api:
     environment:
       OPENPALI_EVIDENCE_ROOT: /evidence
+      OPENPALI_DAILY_STATE: /daily
     volumes:
       - ../data/out/evidence:/evidence:ro
+      - ../data/out/daily:/daily:ro

@@ -2,7 +2,6 @@
 
 import re
 from datetime import datetime
-from html.parser import HTMLParser
 
 
 SECTIONS = {
@@ -10,42 +9,6 @@ SECTIONS = {
     "Permit Application Clearance Information": ("clearances", 4, 2),
     "Inspection Request History": ("inspections", 4, 1),
 }
-
-
-class ReportHTML(HTMLParser):
-    """Recover the same cells as a browser DOM export. Heading text selects the table."""
-
-    def __init__(self):
-        super().__init__()
-        self.doc = {"detail": [], "sections": []}
-        self.rows = self.doc["detail"]
-        self.cell = self.row = None
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "tr":
-            self.row = []
-        if tag in {"td", "th"}:
-            self.cell = []
-
-    def handle_data(self, data):
-        heading = data.strip().rstrip(":")
-        if heading in SECTIONS or heading in {
-            "Contact Information",
-            "Inspector Information",
-            "Pending Inspections",
-        }:
-            self.rows = []
-            self.doc["sections"].append({"heading": heading, "rows": self.rows})
-        if self.cell is not None:
-            self.cell.append(data)
-
-    def handle_endtag(self, tag):
-        if tag in {"td", "th"} and self.row is not None and self.cell is not None:
-            self.row.append(" ".join(" ".join(self.cell).split()))
-            self.cell = None
-        if tag == "tr" and self.row:
-            self.rows.append(self.row)
-            self.row = None
 
 
 def extract(doc, permit):
