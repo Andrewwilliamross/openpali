@@ -1,0 +1,3450 @@
+{
+ "county_parcels_with_dins_data": {
+  "fields": {
+   "AIN_1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN_1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AgencyClassNo": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "AgencyName": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AgencyType": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Assr_Index_Map": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Assr_Map": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BSD_Tag": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Bathrooms1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "CENTER_LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_X": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_Y": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "COMMUNITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DAMAGE_1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DINS_Count": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Debris_Cleared": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FSO_URL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Fire_Name": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GlobalID": [
+    "esriFieldTypeGlobalID",
+    true
+   ],
+   "LAT_LON": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LCITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LastSaleAmount": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "LastSaleDate": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLineLast": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescription": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "ParcelCreateDate": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ParcelTypeCode": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Permit_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Number": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "RecDate": [
+    "esriFieldTypeString",
+    false
+   ],
+   "RecDocNo": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_FixtureExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_FixtureValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_HomeOwnersExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_ImpBaseYear": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Roll_ImpValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_LandBaseYear": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Roll_LandValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_PersPropExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_PersPropValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_RealEstateExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_Year": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SQFTmain1": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain2": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain3": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain4": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain5": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "STRUCTURECATEGORY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "SitusAddress": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusCity": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusDirection": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusFraction": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusFullAddress": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusHouseNo": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusStreet": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusUnit": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusZIP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SpatialChangeDate": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "TT_Eligible": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TaxRateArea": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TaxRateCity": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Tot_SqFt": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Total_Units": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UseCode": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseCode_2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseDescription": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseType": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "elibility_calc": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "dcp_coastal_and_canyon_bluff_parcels": {
+  "fields": {
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "arb": [
+    "esriFieldTypeString",
+    false
+   ],
+   "assetid": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "block": [
+    "esriFieldTypeString",
+    false
+   ],
+   "blufftype": [
+    "esriFieldTypeString",
+    false
+   ],
+   "book": [
+    "esriFieldTypeString",
+    false
+   ],
+   "bpp": [
+    "esriFieldTypeString",
+    false
+   ],
+   "canyonbluff": [
+    "esriFieldTypeString",
+    false
+   ],
+   "cncl_dist": [
+    "esriFieldTypeString",
+    false
+   ],
+   "coastalbluff": [
+    "esriFieldTypeString",
+    false
+   ],
+   "crtn_dt": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "eng_dist": [
+    "esriFieldTypeString",
+    false
+   ],
+   "id": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "lot": [
+    "esriFieldTypeString",
+    false
+   ],
+   "lst_modf_dt": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "map_ref": [
+    "esriFieldTypeString",
+    false
+   ],
+   "mapsheet": [
+    "esriFieldTypeString",
+    false
+   ],
+   "mod": [
+    "esriFieldTypeString",
+    false
+   ],
+   "notes": [
+    "esriFieldTypeString",
+    false
+   ],
+   "objectid": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "page": [
+    "esriFieldTypeString",
+    false
+   ],
+   "parcel": [
+    "esriFieldTypeString",
+    false
+   ],
+   "pin": [
+    "esriFieldTypeString",
+    false
+   ],
+   "pind": [
+    "esriFieldTypeString",
+    false
+   ],
+   "tract": [
+    "esriFieldTypeString",
+    false
+   ],
+   "user_id": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "epa_phase1_parcel_status": {
+  "fields": {
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Address": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AssessmentDate": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "FireName": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GlobalID": [
+    "esriFieldTypeGlobalID",
+    true
+   ],
+   "LandUse": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "PublicStatus": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "la_parcels_in_palisades_fire_perimeter": {
+  "fields": {
+   "AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AIN_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Abatement_ROE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Access_ROE_": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AgencyClassNo": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "AgencyName": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AgencyType": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Associated_AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Assr_Index_Map": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Assr_Map": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Bathrooms1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bathrooms5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Bedrooms5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "CENTER_LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_X": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_Y": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "City_of_LA_Public_Nuisance_Stat": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DAMAGE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DINS_COUNT": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Debris_Cleared": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Debris_Cleared__Notes_": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Debris_Removal_Notes": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DesignType5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EffectiveYear5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FDR_Permit_Number": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FIRE_NAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GIS_Jurisdiction": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Has_Permit": [
+    "esriFieldTypeString",
+    false
+   ],
+   "In_ROE_Tracker_": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Inclusion": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LAT_LON": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLine5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescLineLast": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LegalDescription": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ObjectId": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "Opt_In__Opt_Out__or_Non_Respons": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PNP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PNP_Descriptor": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ParcelCreateDate": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ParcelTypeCode": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Permit_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QualityClass5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Number": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Remove_from_NR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Roll_FixtureExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_FixtureValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_HomeOwnersExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_ImpBaseYear": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Roll_ImpValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_LandBaseYear": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Roll_LandValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_PersPropExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_PersPropValue": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_RealEstateExemp": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Roll_Year": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SANO_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSADDRESS_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSCITY_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSFULLADDRESS_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSZIP_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SI_ROE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SQFTmain1": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain2": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain3": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain4": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTmain5": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "STRUCTURECATEGORY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "SitusAddress": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusCity": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusDirection": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusFraction": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusFullAddress": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusHouseNo": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusStreet": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusUnit": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SitusZIP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SpatialChangeDate": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Special_Inclusion": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Special_Inclusion_Category": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Special_Inclusion_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TOTAL_UNITS": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "TOT_SQFT": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "TaxRateArea": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TaxRateCity": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USACE_ROE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USECODE_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USECODE_2_1757544636586": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "USEDESCRIPTION_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USETYPE_1757544636586": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Units1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "Units5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UseCode": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseCode_2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseDescription": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UseType": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YearBuilt5": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacity_boe_permits_palisades": {
+  "fields": {
+   "ActiveStatus": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Applicant": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ContactName": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EndDateFormatted": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Imported_DT_txt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "JobDescription": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Location": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "PermitNo": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PermitType": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REPORT_URL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "RefNo": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "StartDateFormatted": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacity_planning_rebuild_permit_statuses": {
+  "fields": {
+   "ObjectID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "USER_ADU_CHANGED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_ALL_ID": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_B1_PER_ID1": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "USER_B1_PER_ID2": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "USER_B1_PER_ID3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_B1_WORK_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_COFO_DATE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_DU_CHANGED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_FINAL_DATE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_FULL_ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_ISSUE_DATE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_JADU_CHANGED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_PC_SUBMIT_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "USER_PER_GROUP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_PER_SUB_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_PER_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_PRIMARY_ADDR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_STATUS_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "USER_STATUS_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_USE_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USER_ZIP_CODE": [
+    "esriFieldTypeDouble",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacity_roe_status_parcels": {
+  "fields": {
+   "AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Address": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "ID_Issue": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "Other_Issue": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Issue": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Number": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_Status_Legend": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Specialized_Review": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Transmitted_Date": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Trust_Issue": [
+    "esriFieldTypeString",
+    false
+   ],
+   "foundation_options": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacounty_debris_parcels": {
+  "fields": {
+   "AGENCYCLASSNO": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "AGENCYNAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AGENCYTYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ASSR_INDEX_MAP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ASSR_MAP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BATHROOMS1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BATHROOMS2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BATHROOMS3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BATHROOMS4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BATHROOMS5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BEDROOMS1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BEDROOMS2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BEDROOMS3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BEDROOMS4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BEDROOMS5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "BSD_TAG": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BUILD_PERMIT_ISSUED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BUILD_PLAN_APPROVED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CENTER_LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_X": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_Y": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "COMMUNITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CONS_COMPLETED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DAMAGE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DEBRIS_CLEARED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DEBRIS_REMOVAL_EPICLA": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESIGNTYPE1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESIGNTYPE2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESIGNTYPE3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESIGNTYPE4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESIGNTYPE5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DINS_COUNT": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "EFFECTIVEYEAR1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EFFECTIVEYEAR2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EFFECTIVEYEAR3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EFFECTIVEYEAR4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EFFECTIVEYEAR5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EVENT_SUB_NAME_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FIRE_NAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FSO_PKG_APPROVED_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "FSO_URL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GLOBALID": [
+    "esriFieldTypeGlobalID",
+    true
+   ],
+   "LASTSALEAMOUNT": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "LASTSALEDATE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LAT_LON": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LCITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINE1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINE2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINE3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINE4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINE5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCLINELAST": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LEGALDESCRIPTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILCITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILDIRECTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILFRACTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILHOUSENO": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILSTREET": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILUNIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAILZIP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "PARCELCREATEDATE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "PARCELTYPECODE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "PERMIT_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QUALITYCLASS1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QUALITYCLASS2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QUALITYCLASS3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QUALITYCLASS4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "QUALITYCLASS5": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_APP_RECEIVED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_IN_CONS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_PERMIT_EPICLA": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_PROGRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_PROGRESS_NUM": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "RECDATE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "RECDOCNO": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROE_ACCEPTED_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_NUMBER": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROE_SUBMITTED_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROLL_FIXTUREEXEMP": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_FIXTUREVALUE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_HOMEOWNERSEXEMP": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_IMPBASEYEAR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROLL_IMPVALUE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_LANDBASEYEAR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ROLL_LANDVALUE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_PERSPROPEXEMP": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_PERSPROPVALUE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_REALESTATEEXEMP": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "ROLL_YEAR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSCITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSDIRECTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSFRACTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSFULLADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSHOUSENO": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSSTREET": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSUNIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSZIP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SPATIALCHANGEDATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "SQFTMAIN1": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTMAIN2": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTMAIN3": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTMAIN4": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "SQFTMAIN5": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "STATUS_EPA": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STATUS_HSA_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STATUS_ROE_TETRATECH": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STATUS_ROE_USACE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STRUCTURECATEGORY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SWIMMING_POOL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape__Area": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "Shape__Length": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "TAXRATEAREA": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TAXRATECITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TEMPHOUSING_PERMIT_EPICLA": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TOTAL_UNITS": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "TOT_SQFT": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "TT_ELIGIBLE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "UNITS1": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UNITS2": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UNITS3": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UNITS4": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "UNITS5": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "USECODE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USECODE_2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USEDESCRIPTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USETYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YEARBUILT1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YEARBUILT2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YEARBUILT3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YEARBUILT4": [
+    "esriFieldTypeString",
+    false
+   ],
+   "YEARBUILT5": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacounty_epicla_fire_cases": {
+  "fields": {
+   "ACCESSORY_DWELLING_UNIT": [
+    "esriFieldTypeSmallInteger",
+    false
+   ],
+   "APPLY_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "BUILD_PERMIT_ISSUED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BUILD_PLAN_APPROVED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "BUILD_PLAN_REV_PROC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CASENAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CASENUMBER": [
+    "esriFieldTypeString",
+    false
+   ],
+   "COMPLETE_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "CONS_COMPLETED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CSSLink": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DESCRIPTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DISASTER_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EXPIRE_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "ISSUANCE_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "JUNIOR_ADU": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LAST_INSPECTION_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "MAIN_ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAIN_AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MAIN_PARTIAL_ADDR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "MODULENAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "NEW_DWELLING_UNITS": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "PERMIT_VALUATION": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "PROJECT_NAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_APP_RECEIVED": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_IN_CONS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_PROGRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "REBUILD_PROGRESS_NUM": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STAT_CLASS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STRUCT_TYPE_DISP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STYLE_CATEGORY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "WORKCLASS_NAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ZONING_REV_CLEARED": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lacounty_epicla_holds": {
+  "fields": {
+   "AIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "CENTER_LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "CENTER_LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "EPICLA_TAG_COMMENT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EPICLA_TAG_CREATED": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "EPICLA_TAG_NAME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GLOBALID": [
+    "esriFieldTypeGlobalID",
+    true
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "SITUSADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSCITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSDIRECTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSFRACTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSFULLADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSHOUSENO": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSSTREET": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSUNIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SITUSZIP": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "ladbs_called_inspections": {
+  "fields": {
+   "ACTION_NUM": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ACTION_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "DISTRICT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EST_TIME": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSPECTION_ID": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSPECTOR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSPECT_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LATITUDE": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "LONGITUDE": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "PERMIT_ID1": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_ID2": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_ID3": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_NBR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PIN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SCHEDULED_AT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "WORK_DESC": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "ladbs_certificates_of_occupancy_open_data": {
+  "fields": {
+   ":@computed_region_2dna_qi2s": [
+    "number",
+    false
+   ],
+   ":@computed_region_k96s_3jcv": [
+    "number",
+    false
+   ],
+   ":@computed_region_kqwf_mjcx": [
+    "number",
+    false
+   ],
+   ":@computed_region_qz3q_ghft": [
+    "number",
+    false
+   ],
+   ":@computed_region_tatf_ua23": [
+    "number",
+    false
+   ],
+   ":@computed_region_ur2y_g4cx": [
+    "number",
+    false
+   ],
+   "address_end": [
+    "number",
+    false
+   ],
+   "address_fraction_end": [
+    "text",
+    false
+   ],
+   "address_fraction_start": [
+    "text",
+    false
+   ],
+   "address_start": [
+    "number",
+    false
+   ],
+   "applicant_address_1": [
+    "text",
+    false
+   ],
+   "applicant_address_2": [
+    "text",
+    false
+   ],
+   "applicant_address_3": [
+    "text",
+    false
+   ],
+   "applicant_business_name": [
+    "text",
+    false
+   ],
+   "applicant_first_name": [
+    "text",
+    false
+   ],
+   "applicant_last_name": [
+    "text",
+    false
+   ],
+   "assessor_book": [
+    "text",
+    false
+   ],
+   "assessor_page": [
+    "text",
+    false
+   ],
+   "assessor_parcel": [
+    "text",
+    false
+   ],
+   "block": [
+    "text",
+    false
+   ],
+   "census_tract": [
+    "text",
+    false
+   ],
+   "cofo_issue_date": [
+    "calendar_date",
+    false
+   ],
+   "cofo_number": [
+    "number",
+    false
+   ],
+   "contractor_address": [
+    "text",
+    false
+   ],
+   "contractor_city": [
+    "text",
+    false
+   ],
+   "contractor_state": [
+    "text",
+    false
+   ],
+   "contractors_business_name": [
+    "text",
+    false
+   ],
+   "event_code": [
+    "text",
+    false
+   ],
+   "floor_area_l_a_building_code_definition": [
+    "number",
+    false
+   ],
+   "floor_area_l_a_zoning_code_definition": [
+    "number",
+    false
+   ],
+   "initiating_office": [
+    "text",
+    false
+   ],
+   "issue_date": [
+    "calendar_date",
+    false
+   ],
+   "latest_status": [
+    "text",
+    false
+   ],
+   "latitude_longitude": [
+    "location",
+    false
+   ],
+   "license": [
+    "number",
+    false
+   ],
+   "license_expiration_date": [
+    "calendar_date",
+    false
+   ],
+   "license_type": [
+    "text",
+    false
+   ],
+   "lot": [
+    "text",
+    false
+   ],
+   "occupancy": [
+    "text",
+    false
+   ],
+   "of_residential_dwelling_units": [
+    "number",
+    false
+   ],
+   "of_stories": [
+    "number",
+    false
+   ],
+   "pcis_permit": [
+    "text",
+    false
+   ],
+   "permit_category": [
+    "text",
+    false
+   ],
+   "permit_sub_type": [
+    "text",
+    false
+   ],
+   "permit_type": [
+    "text",
+    false
+   ],
+   "principal_first_name": [
+    "text",
+    false
+   ],
+   "principal_last_name": [
+    "text",
+    false
+   ],
+   "principal_middle_name": [
+    "text",
+    false
+   ],
+   "project_number": [
+    "number",
+    false
+   ],
+   "reference_old_permit": [
+    "text",
+    false
+   ],
+   "status_date": [
+    "calendar_date",
+    false
+   ],
+   "street_direction": [
+    "text",
+    false
+   ],
+   "street_name": [
+    "text",
+    false
+   ],
+   "street_suffix": [
+    "text",
+    false
+   ],
+   "suffix_direction": [
+    "text",
+    false
+   ],
+   "tract": [
+    "text",
+    false
+   ],
+   "unit_range_end": [
+    "text",
+    false
+   ],
+   "unit_range_start": [
+    "text",
+    false
+   ],
+   "valuation": [
+    "number",
+    false
+   ],
+   "work_description": [
+    "text",
+    false
+   ],
+   "zip_code": [
+    "number",
+    false
+   ],
+   "zone": [
+    "text",
+    false
+   ]
+  },
+  "mode": "socrata",
+  "version": 1
+ },
+ "ladbs_inspections_history": {
+  "fields": {
+   ":@computed_region_2dna_qi2s": [
+    "number",
+    false
+   ],
+   ":@computed_region_k96s_3jcv": [
+    "number",
+    false
+   ],
+   ":@computed_region_kqwf_mjcx": [
+    "number",
+    false
+   ],
+   ":@computed_region_qz3q_ghft": [
+    "number",
+    false
+   ],
+   ":@computed_region_tatf_ua23": [
+    "number",
+    false
+   ],
+   ":@computed_region_ur2y_g4cx": [
+    "number",
+    false
+   ],
+   "address": [
+    "text",
+    false
+   ],
+   "inspection": [
+    "text",
+    false
+   ],
+   "inspection_date": [
+    "calendar_date",
+    false
+   ],
+   "inspection_result": [
+    "text",
+    false
+   ],
+   "lat_lon": [
+    "location",
+    false
+   ],
+   "permit": [
+    "text",
+    false
+   ],
+   "permit_status": [
+    "text",
+    false
+   ]
+  },
+  "mode": "socrata",
+  "version": 1
+ },
+ "ladbs_permit_detail_page": {
+  "fields": {
+   "clearances": [
+    "events",
+    true
+   ],
+   "history": [
+    "events",
+    true
+   ],
+   "inspections": [
+    "events",
+    true
+   ],
+   "permit": [
+    "string",
+    true
+   ]
+  },
+  "mode": "html_portal",
+  "version": 1
+ },
+ "ladbs_permits_issued_open_data": {
+  "fields": {
+   "adu_changed": [
+    "text",
+    false
+   ],
+   "apc": [
+    "text",
+    false
+   ],
+   "apn": [
+    "text",
+    false
+   ],
+   "business_unit": [
+    "text",
+    false
+   ],
+   "cd": [
+    "number",
+    false
+   ],
+   "cnc": [
+    "text",
+    false
+   ],
+   "cofo_date": [
+    "calendar_date",
+    false
+   ],
+   "construction": [
+    "text",
+    false
+   ],
+   "cpa": [
+    "text",
+    false
+   ],
+   "ct": [
+    "text",
+    false
+   ],
+   "du_changed": [
+    "text",
+    false
+   ],
+   "ev": [
+    "text",
+    false
+   ],
+   "geolocation": [
+    "point",
+    false
+   ],
+   "height": [
+    "text",
+    false
+   ],
+   "hl": [
+    "text",
+    false
+   ],
+   "issue_date": [
+    "calendar_date",
+    false
+   ],
+   "junior_adu": [
+    "text",
+    false
+   ],
+   "lat": [
+    "number",
+    false
+   ],
+   "lon": [
+    "number",
+    false
+   ],
+   "permit_group": [
+    "text",
+    false
+   ],
+   "permit_nbr": [
+    "text",
+    false
+   ],
+   "permit_sub_type": [
+    "text",
+    false
+   ],
+   "permit_type": [
+    "text",
+    false
+   ],
+   "pin_nbr": [
+    "text",
+    false
+   ],
+   "primary_address": [
+    "text",
+    false
+   ],
+   "refresh_time": [
+    "calendar_date",
+    false
+   ],
+   "solar": [
+    "text",
+    false
+   ],
+   "square_footage": [
+    "text",
+    false
+   ],
+   "status_date": [
+    "calendar_date",
+    false
+   ],
+   "status_desc": [
+    "text",
+    false
+   ],
+   "submitted_date": [
+    "calendar_date",
+    false
+   ],
+   "type_lat_lon": [
+    "text",
+    false
+   ],
+   "use_code": [
+    "text",
+    false
+   ],
+   "use_desc": [
+    "text",
+    false
+   ],
+   "valuation": [
+    "text",
+    false
+   ],
+   "work_desc": [
+    "text",
+    false
+   ],
+   "zip_code": [
+    "text",
+    false
+   ],
+   "zone": [
+    "text",
+    false
+   ]
+  },
+  "mode": "socrata",
+  "version": 1
+ },
+ "ladbs_permits_submitted_open_data": {
+  "fields": {
+   "adu_changed": [
+    "text",
+    false
+   ],
+   "apc": [
+    "text",
+    false
+   ],
+   "apn": [
+    "text",
+    false
+   ],
+   "business_unit": [
+    "text",
+    false
+   ],
+   "cd": [
+    "number",
+    false
+   ],
+   "cnc": [
+    "text",
+    false
+   ],
+   "cofo_date": [
+    "calendar_date",
+    false
+   ],
+   "construction": [
+    "text",
+    false
+   ],
+   "cpa": [
+    "text",
+    false
+   ],
+   "ct": [
+    "text",
+    false
+   ],
+   "du_changed": [
+    "text",
+    false
+   ],
+   "ev": [
+    "text",
+    false
+   ],
+   "height": [
+    "text",
+    false
+   ],
+   "hl": [
+    "text",
+    false
+   ],
+   "issue_date": [
+    "calendar_date",
+    false
+   ],
+   "junior_adu": [
+    "text",
+    false
+   ],
+   "lat": [
+    "number",
+    false
+   ],
+   "lon": [
+    "number",
+    false
+   ],
+   "permit_group": [
+    "text",
+    false
+   ],
+   "permit_nbr": [
+    "text",
+    false
+   ],
+   "permit_sub_type": [
+    "text",
+    false
+   ],
+   "permit_type": [
+    "text",
+    false
+   ],
+   "pin_nbr": [
+    "text",
+    false
+   ],
+   "primary_address": [
+    "text",
+    false
+   ],
+   "refresh_time": [
+    "calendar_date",
+    false
+   ],
+   "solar": [
+    "text",
+    false
+   ],
+   "square_footage": [
+    "number",
+    false
+   ],
+   "status_date": [
+    "calendar_date",
+    false
+   ],
+   "status_desc": [
+    "text",
+    false
+   ],
+   "submitted_date": [
+    "calendar_date",
+    false
+   ],
+   "type_lat_lon": [
+    "text",
+    false
+   ],
+   "use_code": [
+    "text",
+    false
+   ],
+   "use_desc": [
+    "text",
+    false
+   ],
+   "valuation": [
+    "text",
+    false
+   ],
+   "work_desc": [
+    "text",
+    false
+   ],
+   "zip_code": [
+    "text",
+    false
+   ],
+   "zone": [
+    "text",
+    false
+   ]
+  },
+  "mode": "socrata",
+  "version": 1
+ },
+ "ladbs_wf_inspections": {
+  "fields": {
+   "ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "CRNT_STAT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ELIGIBILITY_DETAIL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "GRP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSPECTOR": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSP_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INSP_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "INSP_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ISSUE_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT_txt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "OFFICE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PALISADES_WF_REBUILD": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PROJECT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "SUBMIT_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "SUB_TYP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TAG_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TYP": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USE_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ZONE_USE_DESC": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "ladbs_wf_permits": {
+  "fields": {
+   "ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "COFO_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "CORRECTIONS_ISSUED_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "DAYS_TO_CORRECTIONS_ISSUED": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "DAYS_TO_PC_APPROVED": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "DAYS_TO_PERMIT_ISSUE": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "ELIGIBILITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ELIGIBILITY_DETAIL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ELIGIBILITY_ORDER": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "ELIGIBLE_CODE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INELIGIBLE_CODE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ISSUE_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT_txt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "OFFICE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PALISADES_WF_REBUILD": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PC_APPROVED_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "PERMIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_STATUS_SORT_CODE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "PERMIT_SUBTYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PROJECT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STATUS_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "SUBMIT_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "TAG_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USE_DESCRIPTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "WORK_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ZONE_USE_DESC": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "ladbs_wf_permits_tbl": {
+  "fields": {
+   "ADDRESS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "APN": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "COFO_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "CORRECTIONS_ISSUED_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "DAYS_TO_CORRECTIONS_ISSUED": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "DAYS_TO_PC_APPROVED": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "DAYS_TO_PERMIT_ISSUE": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "ELIGIBILITY": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ELIGIBILITY_DETAIL": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ELIGIBILITY_ORDER": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "ELIGIBLE_CODE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "INELIGIBLE_CODE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ISSUE_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "Imported_DT_txt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "LAT": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "LON": [
+    "esriFieldTypeDouble",
+    false
+   ],
+   "OBJECTID": [
+    "esriFieldTypeOID",
+    true
+   ],
+   "OFFICE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PALISADES_WF_REBUILD": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PC_APPROVED_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "PERMIT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_STATUS_SORT_CODE": [
+    "esriFieldTypeInteger",
+    false
+   ],
+   "PERMIT_SUBTYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PERMIT_TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PROJECT": [
+    "esriFieldTypeString",
+    false
+   ],
+   "STATUS_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "SUBMIT_DATE": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "TAG_STATUS": [
+    "esriFieldTypeString",
+    false
+   ],
+   "TYPE": [
+    "esriFieldTypeString",
+    false
+   ],
+   "USE_DESCRIPTION": [
+    "esriFieldTypeString",
+    false
+   ],
+   "WORK_DESC": [
+    "esriFieldTypeString",
+    false
+   ],
+   "ZONE_USE_DESC": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "lahub_wfr_bss_material_permits": {
+  "fields": {
+   "Additional_Streets": [
+    "esriFieldTypeString",
+    false
+   ],
+   "App_Status": [
+    "esriFieldTypeString",
+    false
+   ],
+   "AutoID": [
+    "esriFieldTypeOID",
+    false
+   ],
+   "BSS_RefNo": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Description": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EndDate": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "EndDateTxt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "EndTime": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Location": [
+    "esriFieldTypeString",
+    false
+   ],
+   "PermitEndDateStatus": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Permit_Nbr": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Permittee_Name": [
+    "esriFieldTypeString",
+    false
+   ],
+   "Shape": [
+    "esriFieldTypeGeometry",
+    false
+   ],
+   "StartDate": [
+    "esriFieldTypeDate",
+    false
+   ],
+   "StartDateTxt": [
+    "esriFieldTypeString",
+    false
+   ],
+   "StartTime": [
+    "esriFieldTypeString",
+    false
+   ]
+  },
+  "mode": "arcgis_rest",
+  "version": 1
+ },
+ "malibu_palisades_rebuild_points_with_times": {
+  "fields": {
+   "caseCategory": [
+    "string",
+    true
+   ],
+   "caseType": [
+    "string",
+    true
+   ],
+   "countForDecision": [
+    "integer",
+    true
+   ],
+   "countForFirstResponse": [
+    "integer",
+    true
+   ],
+   "daysToDecision": [
+    "integer",
+    true
+   ],
+   "daysToFirstResponse": [
+    "integer",
+    true
+   ],
+   "lat": [
+    "string",
+    true
+   ],
+   "lng": [
+    "string",
+    true
+   ],
+   "planningApproved": [
+    "string",
+    true
+   ],
+   "projectNumber": [
+    "string",
+    true
+   ],
+   "structures": [
+    "null",
+    true
+   ],
+   "type": [
+    "string",
+    true
+   ]
+  },
+  "mode": "dashboard_backend",
+  "version": 1
+ },
+ "socrata_boe_permit_information": {
+  "fields": {
+   "id": [
+    "text",
+    false
+   ],
+   "location": [
+    "text",
+    false
+   ],
+   "permitissuedate": [
+    "calendar_date",
+    false
+   ],
+   "permitname": [
+    "text",
+    false
+   ],
+   "permitno": [
+    "text",
+    false
+   ],
+   "permitsubtype": [
+    "text",
+    false
+   ],
+   "permittype": [
+    "text",
+    false
+   ],
+   "permiturl": [
+    "url",
+    false
+   ],
+   "refno": [
+    "number",
+    false
+   ]
+  },
+  "mode": "socrata",
+  "version": 1
+ }
+}
