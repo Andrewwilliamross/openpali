@@ -2418,4 +2418,9 @@ sources:
   - contractor versus owner-builder
   - inspector per inspection
   usage:
-  - none
+  - snapshot
+  snapshot:
+    enabled: true
+    kind: permit_detail
+    keys_from: ladbs_wf_permits_tbl
+    keys_from_field: PERMIT

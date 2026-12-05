@@ -1,0 +1,30 @@
+[
+  {
+    "caseCategory": "In-kind 10%",
+    "caseType": "PVPF  ",
+    "countForDecision": 1,
+    "countForFirstResponse": 1,
+    "daysToDecision": 153,
+    "daysToFirstResponse": 6,
+    "lat": "34.03851",
+    "lng": "-118.5859069",
+    "planningApproved": "Approved       ",
+    "projectNumber": "PVPF 25-098",
+    "structures": null,
+    "type": "PendingBSReview"
+  },
+  {
+    "caseCategory": "Major Rebuild",
+    "caseType": "CDPPF ",
+    "countForDecision": 0,
+    "countForFirstResponse": 0,
+    "daysToDecision": 0,
+    "daysToFirstResponse": 0,
+    "lat": "34.038776",
+    "lng": "-118.5868606",
+    "planningApproved": "",
+    "projectNumber": "CDPPF 25-003",
+    "structures": null,
+    "type": "InPlanning"
+  }
+]
