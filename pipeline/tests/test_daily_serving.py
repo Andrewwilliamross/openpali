@@ -32,3 +32,24 @@ def test_release_retry_integrity_and_routes(tmp_path, monkeypatch):
     f["homes"].pop()
     with pytest.raises(ValueError, match="inventory"):
         release()
+
+
+def test_live_release_scores_partial_forecast_when_horizon_matures(tmp_path):
+    first, second = json.loads(
+        gzip.decompress((EXAMPLES / "two-vintages.json.gz").read_bytes())
+    )
+    publish(tmp_path, "partial", *first)
+    publish(tmp_path, "live", *second)
+    card = json.loads(
+        (tmp_path / "live" / second[0]["as_of"] / "scorecard.json").read_bytes()
+    )
+    (evaluation,) = card["scores"]
+    assert evaluation["forecast_channel"] == "partial"
+    assert evaluation["forecast_day"] == first[0]["as_of"]
+    metrics = evaluation["horizons_weeks"]["1"]["by_stage"]
+    row = next(
+        r for r in metrics if r["jurisdiction"] == "all" and r["stage"] == "foundation"
+    )
+    assert (
+        row["n"] == 1 and row["brier"] == (row["mean_predicted"] - row["reached"]) ** 2
+    )

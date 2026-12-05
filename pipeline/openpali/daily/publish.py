@@ -37,12 +37,16 @@ def publish(public, channel, forecast, timeline):
     root.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         history = []
-        for previous in sorted(root.glob("????-??-??")):
-            if previous.name < day:
-                verify(previous)
-                history.append(
-                    score(read_forecast(previous / "forecast.json.gz"), timeline)
-                )
+        channels = ("replay",) if channel == "replay" else ("live", "partial")
+        for prior_channel in channels:
+            for previous in sorted((public / prior_channel).glob("????-??-??")):
+                if previous.name < day:
+                    verify(previous)
+                    result = score(
+                        read_forecast(previous / "forecast.json.gz"), timeline
+                    )
+                    history.append({**result, "forecast_channel": prior_channel})
+        history.sort(key=lambda r: (r["forecast_day"], r["forecast_channel"]))
         card = {
             "observed_through": day,
             "channel": channel,
