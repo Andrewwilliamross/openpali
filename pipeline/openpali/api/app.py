@@ -22,7 +22,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .problem import http_exception_handler, validation_exception_handler
-from .routers import evidence, health, metrics, releases, status
+from .routers import evidence, health, metrics, releases, status, trajectory
 
 API_VERSION = "1.0.0"
 
@@ -65,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(releases.router)
     app.include_router(metrics.router)
     app.include_router(status.router)
+    app.include_router(trajectory.router)
     return app
 
 

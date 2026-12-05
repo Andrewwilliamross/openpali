@@ -1878,6 +1878,136 @@
      "status"
     ]
    }
+  },
+  "/v1/trajectory/health": {
+   "get": {
+    "operationId": "health_v1_trajectory_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "trajectory"
+    ]
+   }
+  },
+  "/v1/trajectory/{channel}/current": {
+   "get": {
+    "operationId": "current_v1_trajectory__channel__current_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "channel",
+      "required": true,
+      "schema": {
+       "enum": [
+        "live",
+        "replay"
+       ],
+       "title": "Channel",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Current",
+    "tags": [
+     "trajectory"
+    ]
+   }
+  },
+  "/v1/trajectory/{channel}/{day}/{name}": {
+   "get": {
+    "operationId": "artifact_v1_trajectory__channel___day___name__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "channel",
+      "required": true,
+      "schema": {
+       "enum": [
+        "live",
+        "replay"
+       ],
+       "title": "Channel",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "enum": [
+        "forecast",
+        "scorecard"
+       ],
+       "title": "Name",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Artifact",
+    "tags": [
+     "trajectory"
+    ]
+   }
   }
  }
 }
